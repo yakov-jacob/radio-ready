@@ -7,6 +7,7 @@ Steps, in order:
   classifier       section-level explicit classifier (only with --with-classifier)
   kidzbop          Kidz Bop song sections and word statistics
   genius           Genius sections
+  genius_clean     official clean versions on Genius aligned with their originals
   aae              AAE proportion for Genius sections
   commercial       add new sections to the commercial-LLM copy-paste table (never edits
                    filled cells)
@@ -23,8 +24,8 @@ import subprocess
 import sys
 import time
 
-STEPS = ["download", "labels", "learned_lexicon", "classifier", "kidzbop", "genius", "aae",
-         "commercial"]
+STEPS = ["download", "labels", "learned_lexicon", "classifier", "kidzbop", "genius",
+         "genius_clean", "aae", "commercial"]
 STEP_ARGS = {"download": ["all"]}
 
 

@@ -28,6 +28,7 @@ src/radio_ready/
   explicit.py         explicit-word detector used by the pipeline
   kidzbop.py          Kidz Bop song sections and word stats
   genius.py           Genius cleaning, sections, sampling
+  genius_clean.py     official clean versions aligned with their originals (human pairs)
   aae.py              AAE vernacular proportion
   scoring.py          similarity, toxicity and fluency models
   prompts.py          rewrite prompts and answer parsers
@@ -74,6 +75,7 @@ python -m radio_ready.pipeline --from learned_lexicon
 | 4 | `classifier` | labels | `outputs/explicit_classifier/` |
 | 5 | `kidzbop` | Kidz Bop, Genius, step 3 | `data/artifacts/kidzbop_*.csv`, `data/processed/kidzbop/{sections,pilot}.jsonl` |
 | 6 | `genius` | Genius, Kidz Bop, step 3 | `data/processed/genius_sections.jsonl` |
+| 6b | `genius_clean` | Genius, step 3 | `data/processed/genius_clean/{lines,sections}.jsonl` |
 | 7 | `aae` | step 6, TwitterAAE | adds `aae_proportion` to step 6 output |
 | 8 | `commercial` | steps 5, 6 | `data/commercial/{prompt.txt,commercial_table.csv}` |
 
@@ -268,6 +270,44 @@ Example: Tink, "Ride It", Verse 3 (Dej Loaf).
 
 `data/processed/kidzbop/sections.jsonl` uses the same fields plus `kidz_bop_artist`,
 `kidz_bop_song`, `has_kidz_bop_edit`, `kidz_bop_lines`, `kidz_bop_edits`, `split`, `pilot`.
+
+### 6b. Official clean versions (human pairs)
+
+Genius has separate pages for many official clean versions ("WAP Clean", "In da Club Radio
+Edit", "deja vu Clean Version"). Each is matched to its explicit original (same title key and
+a shared artist), both are cleaned and split as in step 6, and their lines are aligned. Every
+aligned original line with a detected explicit word is labeled:
+
+| Kind | Clean line | Lines |
+| --- | --- | --- |
+| `rewritten` | explicit words replaced ("Put this pussy right in your face" → "Put this cookie right in your face") | 643 |
+| `bleeped` | word spelled censored (`b****`, `sh-`, `----`) | 548 |
+| `muted` | word dropped, nothing in its place | 224 |
+| `partial` | still has a detected explicit word | 87 |
+| `different` | a different line (similarity < 0.5) | 43 |
+
+From 2,823 title matches, 421 songs are the same song with an explicit original. Of the 643
+rewritten lines (148 songs), 445 keep the syllable count exactly, 584 within one syllable, and
+510 keep the end rhyme. Repeated line pairs are kept once with a `count`.
+
+`sections.jsonl` holds 218 section pairs (107 train, 52 val, 59 test, by artist as in step 2)
+in the `pairs.py` format: original sections whose explicit lines are all `rewritten`, so the
+clean side is a complete, singable edit. Nothing in this dataset is written by a model.
+
+Uses:
+
+- **Reference evaluation (val, test).** The artist's own radio edit is the reference every
+  system is compared against: the 7B/14B teacher, the commercial models and the trained
+  model. Unlike the automatic scores, it is not produced or picked by any of the scoring models.
+- **Few-shot pool (train).** Real edits of similar lines as examples in generation prompts.
+- **SFT ablation (train).** Human pairs only vs synthetic only vs both.
+- **Censorship statistics (all kinds).** Which words labels rewrite, bleep or mute, as a
+  check on the explicit-word detector and the vetting file.
+
+Caveats: small and concentrated (the top songs are older rap re-recordings such as "Mr.
+Scarface", plus mainstream hits); `in_kidz_bop` marks the 4 songs that are also Kidz Bop songs.
+Songs with an official clean version are excluded from synthetic SFT pairs (`pairs.py`), so a
+reference song never leaks into training.
 
 ### 7. AAE proportion
 
