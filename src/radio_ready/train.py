@@ -30,6 +30,12 @@ LoRA (Hu et al., 2022): every attention and MLP projection W gets a trainable up
 (alpha / r) * B A, A in R^{r x d_in}, B in R^{d_out x r}, B = 0 at the start (so training
 starts from the pretrained model); W stays frozen.
 
+Noisy embeddings (--neftune ALPHA; NEFTune, Jain et al., 2023): during training only, every
+input embedding of the sequence (prompt and completion) gets uniform noise in
+[-1, 1] * ALPHA / sqrt(L * d), L the padded sequence length and d the embedding size; none at
+validation or inference. A regularizer against memorizing exact training lines (the paper uses
+ALPHA 5-15). Off by default.
+
 Device: CUDA (bfloat16), then Apple MPS (float32), then CPU (float32).
 
 Commands:
@@ -290,6 +296,17 @@ def evaluate(model, data: list[dict], pad_id: int, device, batch_size: int) -> f
 
 # --- training -----------------------------------------------------------------------------------
 
+def add_neftune(embedding: nn.Module, alpha: float) -> None:
+    """Uniform noise on the input embeddings while the module is in training mode."""
+    def hook(module, inputs, output):
+        if not module.training:
+            return output
+        scale = alpha / math.sqrt(output.shape[-2] * output.shape[-1])
+        return output + torch.empty_like(output).uniform_(-scale, scale)
+
+    embedding.register_forward_hook(hook)
+
+
 def train(args) -> None:
     out = MODELS_DIR / args.name
     out.mkdir(parents=True, exist_ok=True)
@@ -316,6 +333,9 @@ def train(args) -> None:
                 emb.ctrl_weight[cfg["tokens"].index(t)] = old[ctrl[0]][i]
     else:
         tok, model, device = load_model(cfg, resume, train=True)
+    cfg["neftune"] = args.neftune
+    if args.neftune:
+        add_neftune(model.get_input_embeddings(), args.neftune)
     (out / "lora.pt").unlink(missing_ok=True)
     (out / "config.json").write_text(json.dumps(cfg, indent=2))
 
@@ -471,6 +491,8 @@ def main() -> None:
     t.add_argument("--eval-every", type=int, default=100)
     t.add_argument("--limit", type=int, default=None, help="training examples (smoke test)")
     t.add_argument("--seed", type=int, default=42)
+    t.add_argument("--neftune", type=float, default=0.0,
+                   help="noisy-embedding alpha during training (0 = off; the paper uses 5-15)")
     t.add_argument("--chat", action=argparse.BooleanOptionalAction, default=True,
                    help="prompt as the chat template's user turn (default; a resumed run keeps "
                         "the format of the adapter it resumes)")
