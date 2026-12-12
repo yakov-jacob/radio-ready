@@ -73,7 +73,7 @@ def build(min_count: int) -> None:
     detector, counts = ExplicitDetector(), lyric_counts()
     vocab = {}
     for word, n in counts.items():
-        if n < min_count or detector.find(word) or not cmu.phones_for_word(word):
+        if n < min_count or detector.find(word) or word in detector.risky or not cmu.phones_for_word(word):
             continue
         phones = _phones(word)
         vocab[word] = {"count": n, "syllables": word_syllables(word),

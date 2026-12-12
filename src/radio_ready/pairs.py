@@ -25,11 +25,17 @@ the original line (radio_ready.linediff), filled in from the section records whe
   rewrite_diff  the proposed rewrite ("" for an explicit line no source rewrote)
   edit_diff     older sheets only: your line, stored on the proposal's row (it replaced the
                 rewrite); the app now writes every line you change as a row of its own
-  verdict       like / superlike / dislike; "edited" on a proposal you only rewrote
+  verdict       like / superlike / dislike; "edited" on a proposal you only rewrote;
+                not_chosen: shown in pick mode beside the one you chose (neither accepted nor
+                disliked: the stats and exports leave it out); none_fit on a pick-mode marker
   note          free text
   sources       the sources that proposed this rewrite, with their status (kept / dropped:
                 reason / needs approval / your version: a line you wrote while vetting a
-                proposal of that source)
+                proposal of that source / sample: a sampled candidate the run did not choose,
+                vetted in pick mode); "pick one: none_fit" on a row with no rewrite marks a line
+                for which no option fitted (radio_ready.pick)
+Pick-mode rows of the dirty-direction synthesis have ids "syn-<clean section id>" (their
+original is a real clean line, the rewrite an explicit version of it).
 Every source but solid needs approval. Sheet rows written under a run's own name (older
 sheets) are renamed to its method when loaded; verdicts and your own lines are kept.
 Rows that only a removed source (REMOVED_SOURCES) proposed are dropped from the sheet on export.
@@ -110,6 +116,27 @@ FULL_NOISE = ("-noise-line", "-noise-stanza")
 MAX_FLUENCY_DROP = 0.3  # noise sense filter: CoLA acceptability lost by a changed line
 NONSENSE = "nonsense"  # source status of rows only a sense-filtered version proposed
 YOURS = "your version"  # source status of a line you wrote in the vetting app
+# pick mode (radio_ready.pick): the options shown beside the one you chose are NOT_CHOSEN, which
+# is neither accepted nor disliked; a sampled candidate a run did not choose is a row with status
+# SAMPLE; "none fits" is a row with no rewrite, status PICK: NONE_FIT
+NOT_CHOSEN = "not_chosen"
+NONE_FIT = "none_fit"
+PICK = "pick one"
+SAMPLE = "sample"
+SKIP_VERDICTS = {NOT_CHOSEN, NONE_FIT}  # verdicts the stats and exports leave out
+# dirty-direction synthesis (radio_ready.dirty): clean sections, ids "syn-<id>" in the sheet
+SYNTHETIC_PREFIX = "syn-"
+SYNTHETIC_SECTIONS = paths.PROCESSED / "synthetic" / "clean_sections.jsonl"
+
+
+def status_of(row: dict, name: str) -> str:
+    return next((s.split(": ", 1)[-1] for s in row.get("sources", "").split("; ")
+                 if s and s.split(":", 1)[0] == name), "")
+
+
+def pick_marker(row: dict) -> bool:
+    """A row that only says no option fitted the line in pick mode (no rewrite of its own)."""
+    return not row.get("rewrite_diff") and PICK in source_names(row)
 
 
 def only_nonsense(row: dict) -> bool:
@@ -123,7 +150,7 @@ def garbage(row: dict) -> bool:
     every source marks nonsense. Kept out of the source lists; the garbage list shows them.
     Requests of the human list and your own versions are never garbage."""
     statuses = {s.split(": ", 1)[-1] for s in row.get("sources", "").split("; ") if s}
-    if statuses & {HUMAN_REQUEST, YOURS}:
+    if statuses & {HUMAN_REQUEST, YOURS} or pick_marker(row):
         return False
     rewrite = row.get("rewrite", "")
     return only_nonsense(row) or not rewrite or rewrite == row.get("original")
@@ -135,6 +162,17 @@ LINES = "lines"
 
 # --- sections and generation files ----------------------------------------------------------
 
+def synthetic_sections() -> dict[str, tuple[str, dict]]:
+    """The clean sections of the dirty-direction synthesis, as {"syn-<id>": ("synthetic", rec)}."""
+    found = {}
+    if SYNTHETIC_SECTIONS.exists():
+        for line in open(SYNTHETIC_SECTIONS, encoding="utf-8"):
+            if line.strip():
+                rec = json.loads(line)
+                found[SYNTHETIC_PREFIX + rec["id"]] = ("synthetic", rec)
+    return found
+
+
 def load_sections() -> dict[str, tuple[str, dict]]:
     found = {}
     for source, path in SECTION_FILES.items():
@@ -143,6 +181,7 @@ def load_sections() -> dict[str, tuple[str, dict]]:
                 if line.strip():
                     rec = json.loads(line)
                     found[rec["id"]] = (source, rec)
+    found.update(synthetic_sections())
     return found
 
 
@@ -409,7 +448,9 @@ PATCH_KEYS = ["id", "source", "from", "edited", "artist", "title", "section_head
               "model", "prompt_version", "style", "human_edited", "human_verdicts"]
 PAIR_KEYS = ["id", "source", "from", "edited", "artist", "title", "section_header", "split",
              "original", "rewrite", "changed", "model", "prompt_version", "style",
-             "human_edited", "human_verdicts"]
+             "human_edited", "human_verdicts", "model_lines"]
+# model_lines: {line index: the model's own line} for every line you edited (stored in the
+# patch as model_diff, lyric-free), so an edited pair keeps what the model proposed
 
 
 def to_pair(gen: dict, source: str, rec: dict, lines: list[str]) -> dict:
@@ -428,7 +469,9 @@ def to_patch(pair: dict) -> dict:
     """The pair without lyrics: metadata and a word-level diff of each changed line."""
     return {**{k: pair.get(k) for k in PATCH_KEYS},
             "diff": {str(i): diff(pair["original"][i], pair["rewrite"][i])
-                     for i in pair["changed"]}}
+                     for i in pair["changed"]},
+            "model_diff": {str(i): diff(pair["original"][int(i)], line)
+                           for i, line in (pair.get("model_lines") or {}).items()}}
 
 
 def from_patch(patch: dict, rec: dict) -> dict:
@@ -437,7 +480,9 @@ def from_patch(patch: dict, rec: dict) -> dict:
     for i, ops in patch["diff"].items():
         rewrite[int(i)] = apply(rec["lines"][int(i)], ops)
     full = {**patch, "original": rec["lines"], "rewrite": rewrite,
-            "changed": sorted(int(i) for i in patch["diff"])}
+            "changed": sorted(int(i) for i in patch["diff"]),
+            "model_lines": {i: apply(rec["lines"][int(i)], ops)
+                            for i, ops in (patch.get("model_diff") or {}).items()}}
     return {k: full.get(k) for k in PAIR_KEYS}
 
 
@@ -476,11 +521,11 @@ def write_pairs(name: str, pairs: list[dict]) -> Path:
     return out
 
 
-def your_versions(rows: list[dict]) -> dict[tuple[str, int], list[dict]]:
-    """{(id, line): rows of your own versions (status YOURS)}."""
+def your_versions(rows: list[dict], status: str = YOURS) -> dict[tuple[str, int], list[dict]]:
+    """{(id, line): rows of your own versions (status YOURS, or another status)}."""
     found: dict = {}
     for r in rows:
-        if any(x.split(": ", 1)[-1] == YOURS for x in r.get("sources", "").split("; ") if x):
+        if any(x.split(": ", 1)[-1] == status for x in r.get("sources", "").split("; ") if x):
             found.setdefault((r["id"], int(r["line"])), []).append(r)
     return found
 
@@ -499,8 +544,8 @@ def alternatives(row: dict, verdict: str, proposed: str, auto: bool, yours: list
         found.append((proposed, False, verdict))
     for r in sorted(yours, key=lambda r: r.get("verdict") != "superlike"):
         v = r.get("verdict", "").strip().lower()
-        if name in source_names(r) and v in APPROVE:
-            found.append((r["rewrite"], True, v))
+        if name in source_names(r) and v in APPROVE:  # a picked sample is not written by you
+            found.append((r["rewrite"], status_of(r, name) != SAMPLE, v))
     old = (row.get("edit") or "").strip()
     if old and verdict != "dislike":
         found.append((old, True, verdict))
@@ -570,6 +615,7 @@ def export_source(name: str, spec: dict, sections, rows: list[dict], detector) -
     """Pairs of one source; new rows are added to `rows` (the sheet). Returns a summary."""
     by_key = {row_key(r): r for r in rows}
     yours = your_versions(rows)
+    picked = your_versions(rows, SAMPLE)  # samples you chose in pick mode
     reserved = set() if spec["include_reserved"] else reserved_ids()
     pairs, dropped, seen, new = [], Counter(), set(), 0
     tagged = {id(r) for r in rows if name in source_names(r)}  # rows this source proposed before
@@ -637,9 +683,11 @@ def export_source(name: str, spec: dict, sections, rows: list[dict], detector) -
                 if verdict:
                     verdicts[str(i)] = verdict
                 alts[i] = alternatives(row, verdict, proposed, reason is None,
-                                       yours.get((gen["id"], i + 1), []), name)
-                if not alts[i] and (verdict == "dislike" or reason):
-                    reasons[i] = "disliked" if verdict == "dislike" else reason
+                                       yours.get((gen["id"], i + 1), [])
+                                       + picked.get((gen["id"], i + 1), []), name)
+                if not alts[i] and (verdict in ("dislike", NOT_CHOSEN) or reason):
+                    reasons[i] = ("disliked" if verdict == "dislike" else "not chosen"
+                                  if verdict == NOT_CHOSEN else reason)
             groups = repeat_groups(rec["lines"], todo)
             share_repeats(alts, groups)
             blocked = next((reasons[i] for i in todo if i in reasons and not alts[i]), None)
@@ -659,6 +707,8 @@ def export_source(name: str, spec: dict, sections, rows: list[dict], detector) -
                     pair = to_pair(gen, source, rec, version)
                     pair["human_edited"], pair["human_verdicts"] = edited, used
                     pair["from"], pair["edited"] = [name], bool(edited)
+                    pair["model_lines"] = {str(i): lines[i] for i in edited
+                                           if lines[i] != rec["lines"][i]}
                     pairs.append(pair)
     # a rerun no longer proposes these rows: unvetted ones lose this source (rows only it
     # proposed leave the sheet); vetted ones keep it, so the verdict still counts for it
@@ -788,12 +838,34 @@ def export(names: list[str] | None = None) -> str:
 
 
 LINE_PATCH_KEYS = ["id", "line", "source", "artist", "title", "section_header", "split",
-                   "verdict", "edited", "proposed_by"]
+                   "verdict", "edited", "proposed_by", "model_proposal_by"]
+# an edited line pair also keeps the model's proposal you edited (model_proposal, stored in
+# the patch as model_diff) and the sources that proposed it (model_proposal_by)
+
+
+def edited_proposal(r: dict, rows_of_line: list[dict]) -> dict | None:
+    """The model proposal a version you wrote was edited from: the proposal row of the same
+    line you marked edited (or edited in place), in the list you wrote it in, closest in
+    text."""
+    if (r.get("edit") or "").strip() and r.get("rewrite"):
+        return r  # an older sheet kept the edit on the proposal's own row
+    names = source_names(r)
+    cands = [x for x in rows_of_line if x is not r and x.get("rewrite")
+             and YOURS not in {s.split(": ", 1)[-1] for s in x.get("sources", "").split("; ")}
+             and (x.get("verdict", "").strip().lower() == "edited"
+                  or (x.get("edit") or "").strip())]
+    cands = [x for x in cands if source_names(x) & names] or cands
+    final = (r.get("edit") or "").strip() or r.get("rewrite", "")
+    return max(cands, key=lambda x: difflib.SequenceMatcher(
+        None, x["rewrite"], final).ratio(), default=None)
 
 
 def line_patches(rows: list[dict], sections, detector) -> list[dict]:
     """Lyric-free line pairs: every liked or superliked row (text filled), deduplicated."""
     out, seen = [], set()
+    by_line: dict[tuple[str, str], list[dict]] = {}
+    for r in rows:
+        by_line.setdefault((r["id"], r["line"]), []).append(r)
     for r in rows:
         verdict = r.get("verdict", "").strip().lower()
         if verdict not in APPROVE or r["id"] not in sections:
@@ -806,16 +878,20 @@ def line_patches(rows: list[dict], sections, detector) -> list[dict]:
             continue
         seen.add(key)
         source, rec = sections[r["id"]]
+        edited = bool((r.get("edit") or "").strip()) or any(
+            x.split(": ", 1)[-1] == YOURS for x in r.get("sources", "").split("; ") if x)
+        proposal = edited_proposal(r, by_line[(r["id"], r["line"])]) if edited else None
         out.append({"id": r["id"], "line": int(r["line"]), "source": source,
                     "artist": rec["artist"], "title": rec["title"],
                     "section_header": rec.get("section_header"),
                     "split": rec.get("split") if source == "kidzbop"
                     else artist_split(rec["artist"]),
-                    "verdict": verdict, "edited": bool((r.get("edit") or "").strip())
-                    or any(x.split(": ", 1)[-1] == YOURS
-                           for x in r.get("sources", "").split("; ") if x),
+                    "verdict": verdict, "edited": edited,
                     "proposed_by": sorted(source_names(r)),
-                    "diff": diff(r["original"], final)})
+                    "model_proposal_by": sorted(source_names(proposal)) if proposal else None,
+                    "diff": diff(r["original"], final),
+                    "model_diff": diff(r["original"], proposal["rewrite"]) if proposal
+                    else None})
     return out
 
 
@@ -823,7 +899,10 @@ def from_line_patch(patch: dict, rec: dict) -> dict:
     """A full line pair: the original line, the rewrite and the section as context."""
     original = rec["lines"][patch["line"] - 1]
     return {**{k: patch.get(k) for k in LINE_PATCH_KEYS}, "original": original,
-            "rewrite": apply(original, patch["diff"]), "section": rec["lines"]}
+            "rewrite": apply(original, patch["diff"]),
+            "model_proposal": apply(original, patch["model_diff"])
+            if patch.get("model_diff") is not None else None,
+            "section": rec["lines"]}
 
 
 def write_lines(patches: list[dict], sections) -> list[dict]:
@@ -1036,7 +1115,7 @@ def stats(rows: list[dict] | None = None) -> str:
                 ok = status in PASSED and not unchanged
                 proposed.setdefault(stat_label(name), Counter())[ok] += 1
         verdict = r.get("verdict", "").strip().lower()
-        if not verdict:
+        if not verdict or verdict in SKIP_VERDICTS:  # not chosen: neither accepted nor disliked
             continue
         edited = bool((r.get("edit") or "").strip()) or verdict == "edited"
         bucket = "edited" if edited else "accepted" if verdict in APPROVE else "disliked"
@@ -1046,6 +1125,8 @@ def stats(rows: list[dict] | None = None) -> str:
             statuses.add(status)
             if status in PASSED:
                 passed.add(stat_label(name))
+            elif status == SAMPLE:  # a candidate the run did not choose, picked by you
+                passed.add(f"{stat_label(name)} (samples)")
         if passed:
             final, suggested = None, r.get("suggested") or ""
             if bucket == "accepted":

@@ -174,7 +174,8 @@ class Selector:
                 scored.append({"raw": raw, "lines": None, "passed": False})
                 continue
             text = "\n".join(lines)
-            explicit = sorted(set(self.detector.find(text)))
+            explicit = sorted(set(self.detector.find(text))
+                              | set(self.detector.added(text, "\n".join(original))))
             sim, tox = float(sims[k]), float(toxs[k])
             n = len(original)
             # fluency of each changed line relative to its original line: dialect scores low

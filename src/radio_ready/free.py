@@ -434,7 +434,8 @@ class Scorer:
         for n in range(len(new)):
             censored = self.detector.find(old[n])
             c = {"line": new[n], "explicit": sorted(set(self.detector.find(new[n]))
-                                                    | set(disguised(new[n], old[n], censored))),
+                                                    | set(disguised(new[n], old[n], censored))
+                                                    | set(self.detector.added(new[n], old[n]))),
                  "toxicity": round(float(toxs[n]), 3), "similarity": round(float(sims[n]), 3),
                  "syllable_diff": abs(syllables(new[n]) - syllables(old[n])),
                  "rhymes": end_rhyme_kept(old[n], new[n]),

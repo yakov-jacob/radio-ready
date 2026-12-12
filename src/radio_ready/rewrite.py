@@ -170,7 +170,8 @@ class Scorer:
         sim = float(self.similarity.pairwise([draft], [original])[0])
         tox = float(self.toxicity.score([draft])[0])
         info = {"similarity": round(sim, 3), "toxicity": round(tox, 3),
-                "explicit": sorted(set(self.detector.find(draft))),
+                "explicit": sorted(set(self.detector.find(draft))
+                                   | set(self.detector.added(draft, original))),
                 "syllable_diff": abs(syllables(draft) - syllables(original))}
         ok = (not info["explicit"] and tox < TOXICITY_THRESHOLD and sim >= SIMILARITY_THRESHOLD
               and info["syllable_diff"] <= 1)
@@ -183,7 +184,7 @@ class Scorer:
         flu = self.fluency.score([draft] + candidates)
         out = []
         for k, c in enumerate(candidates):
-            explicit = sorted(set(self.detector.find(c)))
+            explicit = sorted(set(self.detector.find(c)) | set(self.detector.added(c, original)))
             out.append({
                 "line": c, "similarity_to_draft": round(float(sims[k]), 3),
                 "toxicity": round(float(toxs[k]), 3), "explicit": explicit,
