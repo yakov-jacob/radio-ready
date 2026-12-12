@@ -614,6 +614,42 @@ Rewrite these lyrics as a clean radio edit. Keep the line count, meaning, syllab
 <syl:13> <rhyme:A> There's nothing to save here, our worth has all but passed
 ```
 
+### Training and evaluating from a fresh clone
+
+After `python -m radio_ready.pipeline` (it rebuilds the full pairs from `pairs/*.patch.jsonl`):
+
+```bash
+python -m radio_ready.sft --controls syl rhyme --name sft_syl_rhyme
+```
+
+```bash
+python -m radio_ready.eval_set
+```
+
+```bash
+python -m radio_ready.train train --data sft_syl_rhyme --sources genius kidzbop --name my_run
+```
+
+```bash
+python -m radio_ready.train predict --adapter my_run
+```
+
+`eval_set` must run before `predict`, which reads `data/processed/eval_sections.jsonl` by
+default. `train` uses the train split only (val for the validation loss); test-split examples
+and the 50 Genius sections reserved for commercial-LLM evaluation are never trained on. The
+reserved ids are committed in `annotations/reserved_sections.txt`, because the commercial table
+under `data/commercial/` holds lyrics and is not in git. 41 vetted pairs in `pairs/final` come
+from reserved sections (21 in the train split), so never bypass `reserved_ids()` when building
+training data. SFT experiment configs and evaluation scripts are in `experiments/sft/`.
+
+**Preference data (DPO).** There is no DPO code yet. Your line verdicts are the preference
+signal: in `annotations/vetting.csv` each row is one proposed rewrite of one line, with
+`verdict` like / superlike / edited / dislike, and `not_chosen` for options shown beside the one
+picked in pick mode. Liked or superliked versions against disliked or not-chosen versions of
+the same line (same `id` and `line`) give chosen/rejected pairs; `pairs/lines.*` has the
+accepted line versions with section context. Keep the same split and reserved-section rules as
+SFT.
+
 ## Scoring models
 
 | Model | Use | Threshold |

@@ -84,8 +84,25 @@ def read_table() -> tuple[list[str], list[dict]]:
 
 
 def reserved_ids() -> set[str]:
-    """Genius sections reserved for commercial models (skipped by the local generator)."""
-    return {r["id"] for r in read_table()[1] if r.get("source") == "genius"}
+    """Genius sections reserved for commercial models: an evaluation set that the generators
+    skip and training never uses. The table (data/commercial, gitignored: it holds lyrics) and
+    the committed id list annotations/reserved_sections.txt are combined, so a fresh clone
+    without the table still keeps these sections out of training."""
+    from_table = {r["id"] for r in read_table()[1] if r.get("source") == "genius"}
+    committed = set()
+    if paths.RESERVED_SECTIONS.exists():
+        committed = {l.strip() for l in paths.RESERVED_SECTIONS.read_text(encoding="utf-8")
+                     .splitlines() if l.strip() and not l.startswith("#")}
+    return from_table | committed
+
+
+def write_reserved(ids: set[str]) -> None:
+    """Keep the committed id list in step with the table (ids are only ever added)."""
+    ids = ids | reserved_ids()
+    paths.RESERVED_SECTIONS.write_text(
+        "# Genius section ids reserved for commercial-LLM evaluation (radio_ready.commercial):\n"
+        "# never trained on. Written by radio_ready.commercial; ids are only added.\n"
+        + "".join(f"{i}\n" for i in sorted(ids)), encoding="utf-8")
 
 
 def build(genius_sections: int, models: list[str]) -> None:
@@ -118,8 +135,9 @@ def build(genius_sections: int, models: list[str]) -> None:
         writer.writeheader()
         writer.writerows({k: r.get(k, "") for k in fieldnames} for r in rows)
     tmp.replace(TABLE)
+    write_reserved({r["id"] for r in rows if r.get("source") == "genius"})
 
-    filled = {c: sum(bool(r.get(c, "").strip()) for r in rows) for c in outputs}
+    filled ={c: sum(bool(r.get(c, "").strip()) for r in rows) for c in outputs}
     print(f"table: {len(rows)} sections ({added} added), filled per model: {filled}")
     print(f"files: {TABLE}\n       {PROMPT_TXT}")
 

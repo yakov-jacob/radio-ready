@@ -18,6 +18,7 @@ CMUDICT_FILE = RAW / "cmudict" / "cmudict.dict"
 # Human-edited files: committed, never regenerated
 ANNOTATIONS = ROOT / "annotations"
 VETTING_CSV = ANNOTATIONS / "explicit_word_vetting.csv"
+RESERVED_SECTIONS = ANNOTATIONS / "reserved_sections.txt"  # commercial-evaluation ids
 
 # Generated
 SONGS_PARQUET = PROCESSED / "labels" / "songs.parquet"
