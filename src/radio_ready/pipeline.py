@@ -7,6 +7,7 @@ Steps, in order:
   classifier       section-level explicit classifier (only with --with-classifier)
   kidzbop          Kidz Bop song sections and word statistics
   genius           Genius sections
+  genius_clean     official clean versions on Genius aligned with their originals (reference)
   aae              AAE proportion for Genius sections
   rhyme_vocab      rhyme thesaurus for the vetting app's suggestions (radio_ready.rhymes
                    --build; CPU)
@@ -37,7 +38,8 @@ import subprocess
 import sys
 import time
 
-STEPS = ["download", "labels", "learned_lexicon", "classifier", "kidzbop", "genius", "aae",
+STEPS = ["download", "labels", "learned_lexicon", "classifier", "kidzbop", "genius",
+         "genius_clean", "aae",
          "rhyme_vocab", "commercial", "noise", "rhyme", "pairs"]
 MODULES = {"noise": "generate", "rhyme": "rhyme_swap", "rhyme_vocab": "rhymes"}
 STEP_ARGS = {"download": ["all"], "pairs": ["--rebuild"], "rhyme_vocab": ["--build"],
