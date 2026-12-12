@@ -12,7 +12,7 @@ section (spelling overlap > COPY), the share of its words not in the original li
 similarity to the original (all-distilroberta), and whether an explicit word is left.
 
 Output (private, lyrics): data/processed/reverse_context/pilot.jsonl
-Run:  python experiments/reverse_context/reverse.py [--limit 20] [--samples 3] [--seed N]
+Run:  python experiments/reverse_context/reverse.py [--limit 20] [--samples 3] [--seed N] [--pool FILE]
 """
 import argparse
 import difflib
@@ -64,12 +64,13 @@ def main() -> None:
     p.add_argument("--limit", type=int, default=20, help="lines")
     p.add_argument("--samples", type=int, default=3)
     p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--pool", default=str(POOL), help="sections to draw from (jsonl)")
     args = p.parse_args()
     seed = args.seed if args.seed is not None else int(time.time())
     rng = random.Random(seed)
     det = ExplicitDetector()
     used = {json.loads(l)["id"] for f in USED + [OUT] if f.exists() for l in open(f, encoding="utf-8")}
-    secs = [json.loads(l) for l in open(POOL, encoding="utf-8")]
+    secs = [json.loads(l) for l in open(args.pool, encoding="utf-8")]
     secs = [s for s in secs if s["id"] not in used]
     rng.shuffle(secs)
     jobs = []
