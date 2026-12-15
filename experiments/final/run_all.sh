@@ -8,9 +8,11 @@
 #   setup     install the package
 #   data      pipeline (downloads ~4 GB, ~45 min, CPU), ParaDeHate pairs, SFT files, eval set
 #   sft       stage 1 on ParaDeHate (shared), stage 2 plain / control tokens / no ParaDeHate
-#   dpo       sample 8 per input from the control-token model, score, DPO, rerank the eval set
+#   dpo       sample 8 per input from the control-token and the plain model, score, DPO on each
+#             (the 2x2 ablation: control tokens x DPO), rerank the eval set (best of 8, no DPO)
 #   predict   greedy rewrites of the eval sections by every adapter
-#   baselines mute, dictionary, BART-detox, untuned Qwen2.5-1.5B
+#   baselines the committed baseline outputs (mute, dictionary, BART-detox, untuned 1.5B,
+#             prompted 7B, free v2, reverse context), rebuilt from baselines/*.patch.jsonl
 #   evaluate  scores, error tags, human-ranking sheet
 #
 # Run it inside tmux or screen so a dropped SSH connection does not stop it:
@@ -21,7 +23,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 mkdir -p outputs/final_logs
 STAGES=("$@")
-[ ${#STAGES[@]} -eq 0 ] && STAGES=(setup data sft dpo predict baselines evaluate)
+[ ${#STAGES[@]} -eq 0 ] && STAGES=(setup data baselines sft dpo predict evaluate)
 
 T="python -m radio_ready.train"
 D="python -m radio_ready.dpo"
@@ -61,25 +63,28 @@ for STAGE in "${STAGES[@]}"; do
     run $D sample --adapter ctrl_stage2 --samples 8
     run $D score --adapter ctrl_stage2
     run $D train --adapter ctrl_stage2 --name ctrl_dpo
+    run $D sample --adapter plain_stage2 --samples 8
+    run $D score --adapter plain_stage2
+    run $D train --adapter plain_stage2 --name plain_dpo
     # best-of-8 by the same reward on the eval sections, no DPO (the reranking ablation)
     run $D sample --adapter ctrl_stage2 --input eval --samples 8
     run $D score --adapter ctrl_stage2 --input eval
     run $D rerank --adapter ctrl_stage2
     ;;
   predict)
-    for A in plain_stage2 ctrl_stage2 ctrl_no_paradehate ctrl_dpo; do
+    for A in plain_stage2 ctrl_stage2 ctrl_no_paradehate ctrl_dpo plain_dpo; do
       run $T predict --adapter "$A"
     done
     ;;
   baselines)
-    run python -m radio_ready.baselines --systems mute dictionary bart-detox qwen-base
+    run python -m radio_ready.baselines --rebuild || echo "!!! baseline rebuild failed, continuing"
     ;;
   evaluate)
     run python -m radio_ready.evaluate --group test
     run python -m radio_ready.errors eval_sections_test
     run python -m radio_ready.human_eval sheet --sections 30 --systems \
-      baseline-qwen-base_eval_sections sft-ctrl_stage2_eval_sections \
-      sft-ctrl_dpo_eval_sections baseline-bart-detox_eval_sections
+      sft-plain_stage2_eval_sections sft-ctrl_stage2_eval_sections \
+      sft-ctrl_dpo_eval_sections baseline-free-v2_eval_sections
     ;;
   *) echo "unknown stage: $STAGE"; exit 1 ;;
   esac
