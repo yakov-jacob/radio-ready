@@ -3,8 +3,11 @@ flagged lines as it needs to, keeping rhyme and meter.
 
 One call per 4-line block that has a flagged line (a line with a detected explicit word).
 The model sees the whole block, the flagged lines marked with their censored words, each
-flagged line's syllable count and the words it rhymes with, plus a few edits you liked
-(from annotations/vetting.csv, never from the song being rewritten). It may reword a flagged
+flagged line's syllable count and the words it rhymes with, plus six lines you liked or
+superliked (annotations/vetting.csv), drawn at random anew for every call (example_pool,
+draw_examples): one per song, at most two per explicit word, never from a section of the run,
+the evaluation set or the reserved sections. Every output record lists the examples each call
+was shown ("calls"). It may reword a flagged
 line freely; it must drop the censored words, keep what the line says in the verse, its
 syllables and its end rhyme, and keep the voice, slang and dialect. Lines without a flagged
 word are always kept exactly as written (any change the model makes to them is undone).
@@ -21,8 +24,7 @@ clean rewrite after that gets no proposal: an explicit line is never proposed.
 --version 2 also names the stock swaps of the vetting sheet (generic replacements
 used 5+ times for an explicit word: shit -> stuff, bitch -> girl, fuck -> mess, ...) and asks
 for a creative rewrite of the phrase instead; rewrites that bring in one of them rank below
-those that do not, and the style examples are liked edits without one. --version 1 is the
-first prompt.
+those that do not. --version 1 is the first prompt.
 
 --version 3 (default) mines the stock swaps automatically instead (stock_table): every replacement of an
 explicit word in every generation run, the vetting sheet, the Kidz Bop substitutions and the
@@ -60,6 +62,7 @@ VERSIONS = {1: "free-v1", 2: "free-v2", 3: "free-v3"}
 # free-v4 (one free rewrite of each line) was dropped as a method; its runs stay as data
 MODEL = "Qwen/Qwen2.5-7B-Instruct"
 N_EXAMPLES = 6
+EXAMPLES_PER_WORD = 2
 
 SYSTEM = ("You are a professional lyricist who writes radio edits of rap and pop songs. You "
           "rewrite the lines radio would censor so they sound like the artist wrote them clean, "
@@ -328,28 +331,57 @@ def creative_v3(censored: list[str]) -> str:
         f'"{w}"' for w in generic_words()[:12]))
 
 
-def examples(exclude_ids: set[str], k: int = N_EXAMPLES,
-             creative: bool = False) -> list[tuple[str, str]]:
-    """Up to k (original, edit) line pairs you liked, your own edits first, one per song;
-    `creative`: none that brings in a stock-swap word."""
-    rows = [r for r in sheet_rows()
-            if r.get("verdict") in ("like", "superlike") and r["id"] not in exclude_ids]
-    edited = [r for r in rows if (r.get("edit") or "").strip()]
-    plain = [r for r in rows if not (r.get("edit") or "").strip() and r.get("rewrite")
-             and r.get("verdict") == "superlike"]
-    out, seen, detector = [], set(), ExplicitDetector()
-    for r in edited + plain:
-        new = (r.get("edit") or "").strip() or r["rewrite"]
-        if r["id"] in seen or new == r["original"]:
+def example_pool(exclude_ids: set[str]) -> list[dict]:
+    """Every line you liked or superliked (your own version when you wrote one) that changes the
+    line and has no explicit word left, once each; never from `exclude_ids`, the evaluation
+    sections or the reserved ones.
+
+    There is no stock-swap filter on purpose: the stock swap list counts every candidate of
+    every run, so an example word the model was shown turned "stock" and the filter then
+    removed it, until only "it" swaps were left."""
+    detector = ExplicitDetector()
+    banned = set(exclude_ids) | reserved_ids()
+    eval_file = paths.PROCESSED / "eval_sections.jsonl"
+    if eval_file.exists():
+        banned |= {json.loads(l)["id"] for l in open(eval_file, encoding="utf-8") if l.strip()}
+    pool, seen = [], set()
+    for r in sheet_rows():
+        new = (r.get("edit") or "").strip() or r.get("rewrite", "")
+        if (r.get("verdict") not in ("like", "superlike") or r["id"] in banned or not new
+                or new == r["original"] or detector.find(new) or (r["original"], new) in seen):
             continue
-        if creative and (generic_in(new, r["original"])
-                         or generic_v3(new, r["original"], detector)):
+        seen.add((r["original"], new))
+        pool.append({"original": r["original"], "rewrite": new,
+                     "song": [r["artist"].strip().lower(), r["title"].strip().lower()],
+                     "words": sorted({explicit_key(w) for w in detector.find(r["original"])})})
+    return pool
+
+
+def draw_examples(pool: list[dict], rng: random.Random, k: int = N_EXAMPLES
+                  ) -> list[tuple[str, str]]:
+    """k examples drawn at random from the pool (a new draw on every call): at most one per
+    song and EXAMPLES_PER_WORD per explicit word."""
+    out, songs, per_word = [], set(), Counter()
+    for e in rng.sample(pool, len(pool)):
+        song = tuple(e["song"])
+        if song in songs or any(per_word[w] >= EXAMPLES_PER_WORD for w in e["words"]):
             continue
-        seen.add(r["id"])
-        out.append((r["original"], new))
+        songs.add(song)
+        per_word.update(e["words"])
+        out.append((e["original"], e["rewrite"]))
         if len(out) == k:
             break
     return out
+
+
+def shot_lines(shots: list[tuple[str, str]]) -> str:
+    return "\n".join(f'- "{a}" -> "{b}"' for a, b in shots) or "- (none yet)"
+
+
+def examples(exclude_ids: set[str], k: int = N_EXAMPLES, creative: bool = False,
+             seed: int | None = None) -> list[tuple[str, str]]:
+    """One draw of k examples (`creative` is accepted and ignored)."""
+    return draw_examples(example_pool(exclude_ids), random.Random(seed), k)
 
 
 def block_text(lines: list[str], start: int, targets: dict[int, list[str]], record,
@@ -619,9 +651,11 @@ def main(method: dict | None = None) -> None:
     if args.limit is None:
         args.limit = len(records) if args.missing else 10
     records = records[args.offset: args.offset + args.limit]
-    shots = [] if method else examples({r["id"] for r in records}, creative=version >= 2)
+    example_seed = int(time.time())  # examples are drawn anew for every call, from this seed
+    pool = [] if method else example_pool({r["id"] for r in records})
+    example_rng = random.Random(example_seed)
+    print(f"{len(pool)} liked lines to draw examples from (seed {example_seed})", flush=True)
     by_rank = method["rank"] if method else (lambda c: rank(c, version))  # noqa: E731
-    shot_text = "\n".join(f'- "{a}" -> "{b}"' for a, b in shots) or "- (none yet)"
     scorer = Scorer(detector)
     lyric_words()
     tok, model = load(args.model, False)
@@ -638,6 +672,7 @@ def main(method: dict | None = None) -> None:
             lines = list(record.get("shown") or record["lines"])
             cands: dict[int, list[dict]] = {i: [] for i in targets}
             raws: list[str] = []
+            calls: list[dict] = []  # the examples each call was shown
             for i in (sorted(targets) if method else []):
                 for attempt in range(args.retries + 1):
                     found, raw = method["ask"](tok, model, scorer, record, lines, i,
@@ -651,8 +686,10 @@ def main(method: dict | None = None) -> None:
             for start in ([] if method else sorted({i // 4 * 4 for i in targets})):
                 todo = [i for i in sorted(targets) if start <= i < start + 4]
                 for attempt in range(args.retries + 1):
+                    shots = draw_examples(pool, example_rng)
+                    calls.append({"start": start, "attempt": attempt, "examples": shots})
                     found, raw = ask(tok, model, scorer, record, lines, start, todo,
-                                     shot_text, args.samples, attempt, version)
+                                     shot_lines(shots), args.samples, attempt, version)
                     raws += raw
                     for i, cs in found.items():
                         cands[i] += cs
@@ -675,7 +712,7 @@ def main(method: dict | None = None) -> None:
                 and u["candidates"][u["chosen"]]["rhymes"] for u in done)
             f.write(json.dumps({
                 "id": record["id"], "model": args.model, "prompt_version": label,
-                "seed": args.seed,
+                "seed": args.seed, "example_seed": example_seed, "calls": calls,
                 "style": "free", "samples": args.samples, "temperature": 1.0,
                 "targets": sorted(targets), "raw": raws,
                 "rewrites": {str(i): l for i, (l, o) in enumerate(zip(lines, record["lines"]))
