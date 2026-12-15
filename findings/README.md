@@ -39,6 +39,19 @@ One line per experiment; details in the linked files. Human vetting numbers are 
 | Few-shot full sections (real clean versions as examples) | 1 of 10 pilot sections clean for both 7B and 14B: the models copied the section. Dropped. |
 | Commercial windows (3-line windows, Claude) | 39% accepted, 45% disliked (67 lines). |
 
+## Baselines (test sections, `radio_ready.baselines`, `radio_ready.evaluate --group test`)
+
+Outputs shared as word diffs in `baselines/<system>.patch.jsonl` (`python -m radio_ready.baselines --rebuild`); scores in [baselines_test_summary.csv](baselines_test_summary.csv) and per section in [baselines_test_scores.csv](baselines_test_scores.csv). No significance tests.
+
+| System | Result (250 test sections) |
+| --- | --- |
+| bart-detox | Highest radio_j (0.199): clean 0.83, rhyme kept 0.81, but syllables within 1 only 0.59. |
+| free v2, prompted once (7B, the six examples of its first runs, frozen stock swaps, one greedy answer per block) | radio_j 0.178: best form among model baselines (syllables within 1 0.85, similarity 0.98), but clean only 0.59; it often keeps one of two swears or the n-word, and sometimes swaps a swear or slur for another. |
+| dictionary / qwen-7b-lines | radio_j 0.174 / 0.169, close to free v2 (differences untested). |
+| reverse context, prompted once (7B, lines after the target in reverse order, greedy) | Cleanest model baseline (0.99) and most fluent (0.88; highest j 0.50), but radio_j 0.114: rhyme kept 0.38, syllables within 1 0.59, chrF to human references 51 (others ~70). It rewrites lines as plain prose and loses slang. |
+| qwen-7b / mute / qwen-base | radio_j 0.113 (76% coverage) / 0.105 / 0.054 (48% coverage). |
+| free v3 and free v2 teacher (frozen) | Not run as baselines: freezing removes v3's learned stock table, and teacher mode only adds sampling and filters to v2. |
+
 ## Future work
 
 | Topic | Note |
