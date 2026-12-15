@@ -52,6 +52,13 @@ Outputs shared as word diffs in `baselines/<system>.patch.jsonl` (`python -m rad
 | qwen-7b / mute / qwen-base | radio_j 0.113 (76% coverage) / 0.105 / 0.054 (48% coverage). |
 | free v3 and free v2 teacher (frozen) | Not run as baselines: freezing removes v3's learned stock table, and teacher mode only adds sampling and filters to v2. |
 
+## Failed experiments (`experiments/failed/`)
+
+| Experiment | Result |
+| --- | --- |
+| Human DPO (`human_dpo.py`): DPO + 0.2 NLL on your own vetting (your edit > the edited proposal, chosen > not chosen, accepted lines as NLL only; superlikes weighted 2), from `rr_controlled_stage2`, Adafactor, batch 1, 3 epochs | 311 edit and 51 pick pairs (222 + 48 train). Memorized: train accuracy 1.0, but val DPO loss rose 0.693 -> 0.92; best checkpoint (step 250) is the SFT model. Pair agreement with your picks: SFT 43% val / 31% test, human DPO 41% / 38% (16 test pairs). |
+| LLM judge (`judge.py`, Qwen2.5-7B, 8 vetted examples in the prompt, A/B logits in both orders) | On 351 pairs: 44% agreement with your picks (order-consistent 52%); accept vs edited/disliked on 1,279 vetted lines: AUC 0.53. The hand reward of `dpo.py` does better (59%, AUC 0.64; fitted weights 67%). A Qwen3-14B judge was stopped unfinished. |
+
 ## Future work
 
 | Topic | Note |
