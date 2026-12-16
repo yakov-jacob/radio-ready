@@ -5,11 +5,15 @@ Section-level scores (LaBSE similarity, AAE delta) come from the run's scores.cs
 computed line by line from the rewrites.
 
   explicit_left   a detected explicit word is still in the rewrite
-  meaning_drift   LaBSE similarity of the section below --sim-cutoff (default 0.75)
+  meaning_drift   a changed line kept less than --retain (default 0.5) of its content words
+                  other than the explicit ones (words of 3+ letters, not stopwords): the
+                  rewrite says something else, not just a cleaner version of the line
+                  (section-level LaBSE similarity is almost 1 for every system, since most
+                  lines are copied, so it cannot show drift)
   dialect_lost    AAE proportion fell by --aae-cutoff or more (default 0.10)
-  stock_swap      a changed line brings in a stock substitute for its explicit word
-                  (free.generic_v3, mined from the vetting sheet and the official clean versions,
-                  plus a short fixed list of the commonest ones)
+  stock_swap      a line that had an explicit word now has a stock substitute for it
+                  (STOCK: freak, frick, stuff, dang, heck, darn, shoot, chick, butt, jerk...)
+                  that the original line did not have
   deletion        a changed line is shorter and brings in no new word (the explicit word was
                   just dropped, as a mute edit would)
   syllables_off   a changed line is more than one syllable off the original
@@ -47,29 +51,38 @@ from radio_ready.text import end_rhyme_kept, end_word, syllables
 
 TAGS = ["explicit_left", "meaning_drift", "dialect_lost", "stock_swap", "deletion",
         "syllables_off", "rhyme_broken", "overedit"]
-FALLBACK_STOCK = {"stuff", "freak", "freaking", "freakin", "dang", "darn", "heck", "chick",
-                  "butt", "jerk", "crap", "frick", "fricking", "frickin", "shoot", "dude", "girl"}
+STOCK = {"stuff", "freak", "freaks", "freaking", "freakin", "freaked", "frick", "fricking",
+         "frickin", "fricken", "dang", "darn", "darned", "heck", "shoot", "chick", "chicks",
+         "butt", "butts", "jerk", "jerks", "crap", "crud", "fudge", "fudging", "effing",
+         "flipping", "flippin", "mother-lover", "mother-lovin", "doggone", "dagnabbit"}
+STOP = {"the", "and", "you", "your", "that", "this", "with", "for", "but", "are", "was", "all",
+        "got", "get", "just", "like", "they", "them", "she", "her", "his", "him", "have", "what",
+        "when", "then", "from", "out", "can", "not", "don't", "i'm", "it's", "ain't", "yeah",
+        "know", "now", "too", "who", "how", "she's", "he's", "we're", "you're", "they're"}
+RETAIN = 0.5
 WORD = re.compile(r"[a-z']+")
 
 
-def stock_checker(detector):
-    def fixed(new, old):
-        have = set(WORD.findall(old.lower()))
-        return any(w in FALLBACK_STOCK and w not in have for w in WORD.findall(new.lower()))
-
-    try:
-        from radio_ready.free import generic_v3
-
-        generic_v3("test line", "test line", detector)  # loads the sheet once; may fail
-        return lambda new, old: fixed(new, old) or bool(generic_v3(new, old, detector))
-    except Exception as e:  # noqa: BLE001 - data files missing on this machine
-        print(f"stock swaps: fixed list only ({type(e).__name__}: mined table not available)")
-        return fixed
+def content(line: str, drop: set[str]) -> set[str]:
+    return {w for w in WORD.findall(line.lower()) if len(w) >= 3 and w not in STOP
+            and w not in drop}
 
 
-def tag(original: list[str], lines: list[str], detector, is_stock) -> dict:
+def is_stock(new: str, old: str, explicit: set[str]) -> bool:
+    """The line had an explicit word and now has a stock substitute it did not have."""
+    have = set(WORD.findall(old.lower()))
+    return bool(explicit) and any(w in STOCK and w not in have for w in WORD.findall(new.lower()))
+
+
+def drifted(new: str, old: str, explicit: set[str], retain: float = RETAIN) -> bool:
+    keep = content(old, explicit)
+    return bool(keep) and len(keep & set(WORD.findall(new.lower()))) / len(keep) < retain
+
+
+def tag(original: list[str], lines: list[str], detector, retain: float = RETAIN) -> dict:
     changed = [(a, b) for a, b in zip(original, lines) if a != b]
     flagged = [bool(detector.find(l)) for l in original]
+    found = {a: set(detector.find(a)) for a, _ in changed}
     kept = [(a, b) for a, b in changed if end_rhyme_kept(a, b)]
 
     def deleted(a, b):
@@ -78,7 +91,8 @@ def tag(original: list[str], lines: list[str], detector, is_stock) -> dict:
 
     return {
         "explicit_left": int(bool(detector.find("\n".join(lines)))),
-        "stock_swap": int(any(is_stock(b, a) for a, b in changed)),
+        "stock_swap": int(any(is_stock(b, a, found[a]) for a, b in changed)),
+        "meaning_drift": int(any(drifted(b, a, found[a], retain) for a, b in changed)),
         "deletion": int(any(deleted(a, b) for a, b in changed)),
         "syllables_off": int(any(abs(syllables(a) - syllables(b)) > 1 for a, b in changed)),
         "rhyme_broken": int(any(not end_rhyme_kept(a, b) for a, b in changed)),
@@ -94,7 +108,7 @@ def main() -> None:
     parser.add_argument("name", help="folder of a radio_ready.evaluate run")
     parser.add_argument("--input", default=str(EVAL_SECTIONS_JSONL))
     parser.add_argument("--systems", nargs="+", default=None)
-    parser.add_argument("--sim-cutoff", type=float, default=0.75)
+    parser.add_argument("--retain", type=float, default=RETAIN)
     parser.add_argument("--aae-cutoff", type=float, default=0.10)
     parser.add_argument("--check", type=int, default=50)
     parser.add_argument("--examples", type=int, default=2)
@@ -120,12 +134,10 @@ def main() -> None:
     names = [s for s in scores["system"].unique() if s != COPY
              and (not args.systems or s in args.systems) and s in systems]
     detector = ExplicitDetector()
-    is_stock = stock_checker(detector)
     rows = []
     for _, s in scores[scores["system"].isin(names)].iterrows():
         original, lines = sections[s["id"]]["lines"], systems[s["system"]][s["id"]]
-        t = tag(original, lines, detector, is_stock)
-        t["meaning_drift"] = int(s["similarity"] < args.sim_cutoff)
+        t = tag(original, lines, detector, args.retain)
         t["dialect_lost"] = int(pd.notna(s["aae_delta"]) and s["aae_delta"] <= -args.aae_cutoff)
         rows.append({"id": s["id"], "system": s["system"], **t,
                      "similarity": s["similarity"], "aae_delta": s["aae_delta"]})

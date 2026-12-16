@@ -28,8 +28,9 @@ Sorted by Radio-J. Means are over the sections a system has a valid rewrite of (
 Files (no lyrics):
 - `summary.csv`: the table above, all metrics
 - `scores.csv`: every (section, system) score
-- `errors.csv`, `error_counts.csv`: automatic error tags (radio_ready.errors); cutoffs still to be
-  checked against the 50-row check sheet
+- `errors.csv`, `error_counts.csv`: automatic error tags (radio_ready.errors): share of sections
+  with each error per system. Meaning drift = a changed line kept under half of its non-explicit
+  content words; stock swap = a fixed list of stock substitutes (freak, stuff, dang, heck...)
 - `training/`: loss curves and configs of every adapter (stage1, plain_stage2, ctrl_stage2,
   ctrl_no_paradehate, plain_dpo, ctrl_dpo)
 
