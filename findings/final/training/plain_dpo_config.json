@@ -1,0 +1,39 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "chat": true,
+  "tokens": [],
+  "controls": [],
+  "data": "sft_plain",
+  "sources": [
+    "genius",
+    "kidzbop"
+  ],
+  "resume": "plain_stage2",
+  "neftune": 0.0,
+  "steps": 68,
+  "lr": 0.0002,
+  "batch_size": 2,
+  "max_len": 512,
+  "best_val_loss": 0.605051145888865,
+  "minutes": 5.1,
+  "dpo": {
+    "beta": 0.1,
+    "lr": 2e-05,
+    "epochs": 2,
+    "grad_accum": 8,
+    "pairs_per_prompt": 2,
+    "min_margin": 0.5,
+    "weights": {
+      "clean": 2.0,
+      "sim": 1.0,
+      "syl": 1.0,
+      "rhyme": 1.0,
+      "keep": 0.5
+    },
+    "train_pairs": 272,
+    "val_pairs": 96
+  }
+}
