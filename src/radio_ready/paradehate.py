@@ -66,7 +66,7 @@ def main() -> None:
             "title": None, "section_header": None, "split": split_of(original),
             "original": [original], "rewrite": [rewrite], "changed": [0],
             "model": "gpt-4o-mini", "prompt_version": None, "style": "paradehate",
-            "human_edited": [], "human_verdicts": None,
+            "human_edited": [], "human_verdicts": None, "model_lines": None,
         }
         pair = {k: pair[k] for k in PAIR_KEYS}
         pair.update({"explicit_left": left, "aae_original": aae.proportion(original),
