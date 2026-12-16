@@ -3,7 +3,7 @@
 Sources: every run in outputs/generations/ is registered on its own (no list to keep up), and
 runs of one method are one source, whatever sections or batch they cover (method()):
   solid-v1               radio_ready.rewrite runs, solid_<input>_solid-v1 (7B drafts, 14B for
-                         hard lines); need no approval
+                         hard lines)
   free-vN, guided-vN     radio_ready.free / radio_ready.guided runs, <method>_<input>_<version>
   rhyme-vN               radio_ready.rhyme_swap runs: each explicit word swapped for a clean
                          word that rhymes with it, the rest of the line kept
@@ -36,7 +36,8 @@ the original line (radio_ready.linediff), filled in from the section records whe
                 for which no option fitted (radio_ready.pick)
 Pick-mode rows of the dirty-direction synthesis have ids "syn-<clean section id>" (their
 original is a real clean line, the rewrite an explicit version of it).
-Every source but solid needs approval. Sheet rows written under a run's own name (older
+Every source needs approval (solid-v1 did not until 2026-12-15, which let 111 of its pairs
+that you never vetted into final). Sheet rows written under a run's own name (older
 sheets) are renamed to its method when loaded; verdicts and your own lines are kept.
 Rows that only a removed source (REMOVED_SOURCES) proposed are dropped from the sheet on export.
 Rules for one version of a section (all its lines, as one source proposed them):
@@ -60,6 +61,8 @@ Outputs, in pairs/:
                         kept once; `from` lists every source that produced the pair and
                         `edited` says whether a line you wrote is in it (both kept in the
                         patch, so --rebuild restores them)
+  vetted.*, unvetted.*, unvetted_all.*, combined.*
+                        --ablation: pair sets for the vetting ablation (ablation())
   lines.*               --combine: line pairs, one per line you liked or superliked (your edit
                         if you made one), even when its section version is out because of a
                         disliked line; disliked lines never appear. Each has the line, its
@@ -158,6 +161,9 @@ def garbage(row: dict) -> bool:
 
 FINAL = "final"
 LINES = "lines"
+VETTED, UNVETTED, UNVETTED_ALL, COMBINED = "vetted", "unvetted", "unvetted_all", "combined"
+ABLATION = (VETTED, UNVETTED, UNVETTED_ALL, COMBINED)  # --ablation, the vetting ablation
+DERIVED = (FINAL, LINES, *ABLATION)  # pair files made from other pair files or runs, not sources
 
 
 # --- sections and generation files ----------------------------------------------------------
@@ -199,7 +205,7 @@ def method(stem: str) -> str:
     """The source a run belongs to: runs of one method on other sections or in other batches
     are one source (free_genius11-20_free-v2 -> free-v2, commercial_batch_claude ->
     commercial-claude). Any other run is a source of its own."""
-    if stem == NOISE or stem in (FINAL, LINES):
+    if stem == NOISE or stem in DERIVED:
         return stem
     if m := METHOD.fullmatch(stem):
         return m.group(1)
@@ -230,7 +236,7 @@ def sources() -> dict[str, dict]:
         if "noise" in g.name or not is_run(g):
             continue  # noise runs are one source below
         spec = found.setdefault(method(stem), {
-            "files": [], "require_approval": not stem.startswith("solid_"),
+            "files": [], "require_approval": True,
             "include_reserved": stem.startswith("commercial_")})
         spec["files"].append(g)
     noise = [g for g in gens if "noise" in g.name and not any(f in g.name for f in FULL_NOISE)]
@@ -748,7 +754,7 @@ def paired_ids() -> set[str]:
     """Sections that some source already pairs (their pair patches, human excepted)."""
     found = set()
     for f in PAIRS_DIR.glob("*.patch.jsonl"):
-        if f.name.removesuffix(".patch.jsonl") not in (HUMAN, FINAL, LINES):
+        if f.name.removesuffix(".patch.jsonl") not in (HUMAN, *DERIVED):
             found |= {json.loads(l)["id"] for l in open(f, encoding="utf-8")}
     return found
 
@@ -955,7 +961,7 @@ def combine() -> str:
     seen, pairs, counts = {}, [], Counter()
     for patch_file in sorted(PAIRS_DIR.glob("*.patch.jsonl")):
         name = patch_file.name.removesuffix(".patch.jsonl")
-        if name in (FINAL, LINES):
+        if name in DERIVED:
             continue
         for line in open(patch_file, encoding="utf-8"):
             patch = json.loads(line)
@@ -984,6 +990,90 @@ def combine() -> str:
             f"{dict(Counter(p['verdict'] for p in lines))}")
 
 
+def approved(pair: dict) -> bool:
+    """Every changed line of the pair is one you liked, superliked or wrote."""
+    verdicts, yours = pair.get("human_verdicts") or {}, set(pair.get("human_edited") or [])
+    return all(verdicts.get(str(i)) in APPROVE or i in yours for i in pair["changed"])
+
+
+def model_versions(sections, detector) -> dict[str, dict[tuple, dict]]:
+    """{section id: {rewrite lines: pair}} of every version a run proposed that the automatic
+    rules accept, with no human verdict or edit: a valid answer that passed its source's
+    filters (and the noise sense filter), changed a line and left no explicit word. Sections
+    reserved for commercial evaluation only for the commercial sources, as in export_source.
+    Identical versions from several sources are one (`from` lists them)."""
+    reserved, found = reserved_ids(), {}
+    for name, spec in sources().items():
+        for path in spec["files"]:
+            for line in open(path, encoding="utf-8"):
+                gen = json.loads(line)
+                if gen["id"] not in sections or (gen["id"] in reserved
+                                                 and not spec["include_reserved"]):
+                    continue
+                if not (gen.get("valid") and gen.get("lines")) or gen.get("passed") is False:
+                    continue
+                source, rec = sections[gen["id"]]
+                if len(gen["lines"]) != len(rec["lines"]):
+                    continue
+                lines = [restore_quotes(a, b) for a, b in zip(rec["lines"], gen["lines"])]
+                if lines == rec["lines"] or detector.find("\n".join(lines)):
+                    continue
+                known = found.setdefault(gen["id"], {})
+                if tuple(lines) in known:
+                    known[tuple(lines)]["from"] = sorted(set(known[tuple(lines)]["from"]) | {name})
+                    continue
+                if spec.get("sense_filter") and not sensible(rec["lines"], lines):
+                    continue
+                pair = to_pair(gen, source, rec, lines)
+                pair.update({"from": [name], "edited": False, "human_edited": [],
+                             "human_verdicts": {}, "model_lines": {}})
+                known[tuple(lines)] = pair
+    return found
+
+
+def ablation(seed: int = 0) -> str:
+    """Pair sets for training on vetted vs unvetted data (pairs/<name>.*):
+      vetted        the pairs of final whose every changed line you liked, superliked or wrote
+                    (the same as final now that every source needs approval)
+      unvetted      for every section of vetted, as many model versions as vetted has pairs
+                    for it, drawn at random (seed) from model_versions(): the same sections and
+                    the same rules, without your verdicts and edits. A section whose vetted
+                    versions are only lines you wrote has no model version and gets fewer
+      unvetted_all  every model version of every section (model_versions())
+      combined      vetted plus unvetted_all, an identical pair once (the vetted one kept)"""
+    import random
+
+    sections, detector = load_sections(), ExplicitDetector()
+    final = [from_patch(p, sections[p["id"]][1])
+             for p in map(json.loads, open(PAIRS_DIR / f"{FINAL}.patch.jsonl", encoding="utf-8"))
+             if p["id"] in sections]
+    vetted = [p for p in final if approved(p)]
+    found = model_versions(sections, detector)
+    wanted = Counter(p["id"] for p in vetted)
+    rng, unvetted, short = random.Random(seed), [], Counter()
+    for sid in sorted(wanted):
+        pool = list(found.get(sid, {}).values())
+        rng.shuffle(pool)
+        unvetted += pool[: wanted[sid]]
+        if len(pool) < wanted[sid]:
+            short["no model version" if not pool else "fewer model versions"] += \
+                wanted[sid] - len(pool)
+    every = [p for sid in sorted(found) for p in found[sid].values()]
+    keys = {(p["id"], tuple(p["rewrite"])) for p in vetted}
+    combined = vetted + [p for p in every if (p["id"], tuple(p["rewrite"])) not in keys]
+    out = []
+    for name, ps in ((VETTED, vetted), (UNVETTED, unvetted), (UNVETTED_ALL, every),
+                     (COMBINED, combined)):
+        write_pairs(name, ps)
+        out.append(f"{name}: {len(ps)} pairs {dict(Counter(p['split'] for p in ps))}, "
+                   f"{len({p['id'] for p in ps})} sections")
+    same = sum((p["id"], tuple(p["rewrite"])) in keys for p in unvetted)
+    out.append(f"final {len(final)} pairs, {len(final) - len(vetted)} not fully approved; "
+               f"unvetted short of vetted: {dict(short)}; {same} unvetted pairs identical to "
+               f"a vetted one")
+    return "\n".join(out)
+
+
 def rebuild() -> str:
     sections, out = load_sections(), []
     for patch_file in sorted(PAIRS_DIR.glob("*.patch.jsonl")):
@@ -1009,7 +1099,7 @@ def remove_old_pair_files(names: set[str]) -> list[str]:
     gone = []
     for f in sorted(PAIRS_DIR.glob("*.patch.jsonl")):
         name = f.name.removesuffix(".patch.jsonl")
-        if name in names or name in (FINAL, LINES):
+        if name in names or name in DERIVED:
             continue
         if not generation_path(name).exists() or method(name) == name:
             continue
@@ -1183,6 +1273,10 @@ def main() -> None:
     parser.add_argument("--combine", action="store_true", help="write pairs/final.*")
     parser.add_argument("--rebuild", action="store_true",
                         help="full pairs from pairs/*.patch.jsonl and the section records")
+    parser.add_argument("--ablation", action="store_true",
+                        help="write the vetting-ablation pair sets (pairs/vetted, unvetted, "
+                             "unvetted_all, combined; see ablation())")
+    parser.add_argument("--seed", type=int, default=0, help="--ablation: the unvetted draw")
     parser.add_argument("--stats", action="store_true",
                         help="vetting results per source (proposals that passed its filters)")
     args = parser.parse_args()
@@ -1198,8 +1292,10 @@ def main() -> None:
         print(export(None if args.all else args.sources))
     if args.combine:
         print(combine())
-    if not (args.rebuild or args.sources or args.all or args.combine):
-        parser.error("give sources, --all, --combine, --rebuild or --stats")
+    if args.ablation:
+        print(ablation(args.seed))
+    if not (args.rebuild or args.sources or args.all or args.combine or args.ablation):
+        parser.error("give sources, --all, --combine, --ablation, --rebuild or --stats")
 
 
 if __name__ == "__main__":
