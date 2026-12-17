@@ -1,0 +1,5 @@
+,Control SFT,Plain SFT,Control SFT + DPO,Qwen-7B free v2
+Control SFT,,0.52,0.555,0.74
+Plain SFT,0.48,,0.52,0.74
+Control SFT + DPO,0.445,0.48,,0.705
+Qwen-7B free v2,0.26,0.26,0.295,

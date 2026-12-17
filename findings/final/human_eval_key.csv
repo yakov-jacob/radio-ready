@@ -1,0 +1,101 @@
+id,A,B,C,D,ranked_by
+055b20b36c3d,Plain SFT,Control SFT + DPO,Control SFT,Qwen-7B free v2,"Durga, Jacob, Serena"
+06355dd274b0,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Control SFT,Jacob
+070cabb8ae3e,Control SFT,Qwen-7B free v2,Control SFT + DPO,Plain SFT,Serena
+0ee4463f3652,Qwen-7B free v2,Control SFT,Plain SFT,Control SFT + DPO,Jacob
+0f40820f0526,Control SFT,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Jacob
+109900a1a4db,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Control SFT,Jacob
+1220dc4a0b17,Control SFT,Plain SFT,Control SFT + DPO,Qwen-7B free v2,Jacob
+1224f5dd9174,Qwen-7B free v2,Control SFT + DPO,Plain SFT,Control SFT,Jacob
+1291d4098e54,Qwen-7B free v2,Control SFT + DPO,Control SFT,Plain SFT,Serena
+12a6394e0e0a,Plain SFT,Control SFT + DPO,Control SFT,Qwen-7B free v2,Jacob
+13a4f084bb04,Control SFT + DPO,Plain SFT,Control SFT,Qwen-7B free v2,Durga
+13f8fe1ecd17,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Jacob
+14d39de807ad,Control SFT + DPO,Plain SFT,Control SFT,Qwen-7B free v2,Serena
+16858f9390f5,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Control SFT,Jacob
+1912c363f31f,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Control SFT,"Durga, Jacob, Serena"
+2116c17e674e,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,"Durga, Jacob, Serena"
+22de94b74ca0,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Serena
+2443c7c15c74,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Serena
+24a68f06b6e6,Plain SFT,Control SFT,Qwen-7B free v2,Control SFT + DPO,Jacob
+2b6240b3da88,Control SFT,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Jacob
+313eddaaeb69,Control SFT + DPO,Qwen-7B free v2,Control SFT,Plain SFT,"Durga, Jacob, Serena"
+339c5abd80c2,Control SFT + DPO,Plain SFT,Control SFT,Qwen-7B free v2,Durga
+33da15f246de,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Control SFT,Jacob
+38293fe21101,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,Serena
+38410711984b,Control SFT,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Serena
+38700879bd0f,Plain SFT,Control SFT,Qwen-7B free v2,Control SFT + DPO,Durga
+3b01b034563e,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Control SFT,Durga
+3ff0e08e4f3c,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Serena
+40aa9260f95c,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Control SFT,Durga
+4111a04f57b2,Qwen-7B free v2,Control SFT,Plain SFT,Control SFT + DPO,"Durga, Jacob, Serena"
+42b9edf4c64e,Qwen-7B free v2,Control SFT + DPO,Control SFT,Plain SFT,Durga
+42bcb01721bf,Control SFT,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Jacob
+4471e64c8315,Qwen-7B free v2,Control SFT + DPO,Control SFT,Plain SFT,"Durga, Jacob, Serena"
+497989b8ed1c,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Durga
+4bc5a8ac620b,Plain SFT,Control SFT + DPO,Control SFT,Qwen-7B free v2,Jacob
+4c756f31b820,Control SFT + DPO,Qwen-7B free v2,Control SFT,Plain SFT,Durga
+4cce2eb85266,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,"Durga, Jacob, Serena"
+4d151b5ce5b8,Plain SFT,Control SFT + DPO,Qwen-7B free v2,Control SFT,Jacob
+50bcffd6e200,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,Serena
+50c2b2bcdfd6,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,Serena
+53c79a4bd7bf,Control SFT + DPO,Plain SFT,Control SFT,Qwen-7B free v2,Jacob
+62c6d5c64d47,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Control SFT,Jacob
+67bf38b3828c,Qwen-7B free v2,Control SFT,Plain SFT,Control SFT + DPO,Serena
+68d658dae8e3,Qwen-7B free v2,Plain SFT,Control SFT,Control SFT + DPO,Jacob
+69124ec6d242,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Durga
+6ae8ce55d544,Plain SFT,Control SFT,Qwen-7B free v2,Control SFT + DPO,Serena
+77225d7b2884,Control SFT + DPO,Control SFT,Plain SFT,Qwen-7B free v2,Jacob
+773c6fa325fe,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Serena
+797b8985fa33,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Control SFT,Durga
+7db16fa9a4ae,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Control SFT,Durga
+8173e0e559bd,Control SFT,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Durga
+886edc507787,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Durga
+88cb27fb51a0,Plain SFT,Control SFT + DPO,Control SFT,Qwen-7B free v2,Jacob
+8bee97577246,Control SFT,Plain SFT,Control SFT + DPO,Qwen-7B free v2,Durga
+8e6e05886916,Control SFT,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Serena
+8ee06510905d,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Serena
+91089e013b08,Control SFT,Plain SFT,Control SFT + DPO,Qwen-7B free v2,Durga
+94417c39799f,Control SFT,Qwen-7B free v2,Control SFT + DPO,Plain SFT,Serena
+97e5863ee8d9,Qwen-7B free v2,Control SFT + DPO,Control SFT,Plain SFT,Jacob
+991746ba7912,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Control SFT,Durga
+99c098bd8c30,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,Serena
+9a96dba2ab12,Qwen-7B free v2,Control SFT,Control SFT + DPO,Plain SFT,Durga
+a107e7d22213,Plain SFT,Control SFT + DPO,Qwen-7B free v2,Control SFT,Durga
+a245b84370da,Qwen-7B free v2,Control SFT,Plain SFT,Control SFT + DPO,Durga
+a2ac4ac160e0,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Control SFT,Durga
+a34c5cf28044,Qwen-7B free v2,Control SFT,Control SFT + DPO,Plain SFT,Serena
+a7d06098116a,Plain SFT,Control SFT + DPO,Control SFT,Qwen-7B free v2,Serena
+aad56a19d2f5,Control SFT,Plain SFT,Qwen-7B free v2,Control SFT + DPO,Durga
+abdc300e3239,Plain SFT,Control SFT + DPO,Qwen-7B free v2,Control SFT,Serena
+ac0fe7aa4958,Control SFT + DPO,Qwen-7B free v2,Control SFT,Plain SFT,Serena
+aef74a79d07f,Control SFT + DPO,Control SFT,Plain SFT,Qwen-7B free v2,"Durga, Jacob, Serena"
+af0f258efda1,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,Serena
+b026a81d90b9,Qwen-7B free v2,Control SFT + DPO,Plain SFT,Control SFT,Durga
+b1d7554e1193,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Jacob
+b38873fee1a8,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Control SFT,Serena
+b58090392e85,Plain SFT,Control SFT + DPO,Control SFT,Qwen-7B free v2,Durga
+b617e5b79226,Plain SFT,Control SFT,Qwen-7B free v2,Control SFT + DPO,Serena
+b8863ff3771f,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,Durga
+bc7e935cf231,Control SFT,Qwen-7B free v2,Control SFT + DPO,Plain SFT,Serena
+c9d4d238dc9d,Control SFT,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Durga
+cdb427fcea5a,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Jacob
+cf94e161d215,Plain SFT,Control SFT,Qwen-7B free v2,Control SFT + DPO,Serena
+d052bedb272c,Control SFT + DPO,Control SFT,Qwen-7B free v2,Plain SFT,Serena
+d375e165542e,Plain SFT,Control SFT,Qwen-7B free v2,Control SFT + DPO,"Durga, Jacob, Serena"
+d3eb424d1ec6,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Control SFT,"Durga, Jacob, Serena"
+d4017d4ca97b,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Control SFT,Serena
+d93e0743687c,Qwen-7B free v2,Control SFT,Control SFT + DPO,Plain SFT,Durga
+e65473cd9b1b,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Jacob
+e8b0ae0bad98,Qwen-7B free v2,Control SFT + DPO,Control SFT,Plain SFT,Serena
+e96d383aaaff,Qwen-7B free v2,Control SFT + DPO,Plain SFT,Control SFT,Durga
+ec4e6448e6b1,Qwen-7B free v2,Control SFT,Plain SFT,Control SFT + DPO,Serena
+ece7ac9ad345,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Durga
+f10044476cac,Plain SFT,Control SFT,Qwen-7B free v2,Control SFT + DPO,Durga
+f7832300dd30,Control SFT,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Jacob
+f7a685a3135a,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Control SFT,Durga
+f826b90cd7ac,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Control SFT,Jacob
+fceca554f212,Control SFT + DPO,Plain SFT,Qwen-7B free v2,Control SFT,Jacob
+fed4527ce06a,Control SFT,Control SFT + DPO,Qwen-7B free v2,Plain SFT,Jacob
+fee45b27e939,Control SFT,Qwen-7B free v2,Plain SFT,Control SFT + DPO,Jacob
+ff633b8561d2,Plain SFT,Control SFT,Control SFT + DPO,Qwen-7B free v2,Jacob

@@ -1,0 +1,481 @@
+annotator,id,system,raw,rank
+Durga,797b8985fa33,Plain SFT,4,4.0
+Durga,797b8985fa33,Qwen-7B free v2,3,3.0
+Durga,797b8985fa33,Control SFT + DPO,1,1.5
+Durga,797b8985fa33,Control SFT,1,1.5
+Durga,aad56a19d2f5,Control SFT,2,2.0
+Durga,aad56a19d2f5,Plain SFT,3,3.0
+Durga,aad56a19d2f5,Qwen-7B free v2,4,4.0
+Durga,aad56a19d2f5,Control SFT + DPO,1,1.0
+Durga,aef74a79d07f,Control SFT + DPO,1,2.0
+Durga,aef74a79d07f,Control SFT,1,2.0
+Durga,aef74a79d07f,Plain SFT,1,2.0
+Durga,aef74a79d07f,Qwen-7B free v2,4,4.0
+Durga,4471e64c8315,Qwen-7B free v2,4,4.0
+Durga,4471e64c8315,Control SFT + DPO,2,2.0
+Durga,4471e64c8315,Control SFT,3,3.0
+Durga,4471e64c8315,Plain SFT,1,1.0
+Durga,c9d4d238dc9d,Control SFT,3,3.0
+Durga,c9d4d238dc9d,Control SFT + DPO,2,2.0
+Durga,c9d4d238dc9d,Plain SFT,1,1.0
+Durga,c9d4d238dc9d,Qwen-7B free v2,4,4.0
+Durga,497989b8ed1c,Control SFT,2,2.0
+Durga,497989b8ed1c,Qwen-7B free v2,4,4.0
+Durga,497989b8ed1c,Plain SFT,3,3.0
+Durga,497989b8ed1c,Control SFT + DPO,1,1.0
+Durga,13a4f084bb04,Control SFT + DPO,3,3.0
+Durga,13a4f084bb04,Plain SFT,4,4.0
+Durga,13a4f084bb04,Control SFT,1,1.0
+Durga,13a4f084bb04,Qwen-7B free v2,2,2.0
+Durga,339c5abd80c2,Control SFT + DPO,1,1.0
+Durga,339c5abd80c2,Plain SFT,2,2.0
+Durga,339c5abd80c2,Control SFT,4,4.0
+Durga,339c5abd80c2,Qwen-7B free v2,3,3.0
+Durga,3b01b034563e,Plain SFT,1,2.0
+Durga,3b01b034563e,Qwen-7B free v2,4,4.0
+Durga,3b01b034563e,Control SFT + DPO,1,2.0
+Durga,3b01b034563e,Control SFT,1,2.0
+Durga,b58090392e85,Plain SFT,1,2.0
+Durga,b58090392e85,Control SFT + DPO,1,2.0
+Durga,b58090392e85,Control SFT,1,2.0
+Durga,b58090392e85,Qwen-7B free v2,4,4.0
+Durga,055b20b36c3d,Plain SFT,3,3.0
+Durga,055b20b36c3d,Control SFT + DPO,2,2.0
+Durga,055b20b36c3d,Control SFT,1,1.0
+Durga,055b20b36c3d,Qwen-7B free v2,4,4.0
+Durga,991746ba7912,Control SFT + DPO,2,2.0
+Durga,991746ba7912,Plain SFT,1,1.0
+Durga,991746ba7912,Qwen-7B free v2,4,4.0
+Durga,991746ba7912,Control SFT,3,3.0
+Durga,91089e013b08,Control SFT,1,2.5
+Durga,91089e013b08,Plain SFT,1,2.5
+Durga,91089e013b08,Control SFT + DPO,1,2.5
+Durga,91089e013b08,Qwen-7B free v2,1,2.5
+Durga,2116c17e674e,Control SFT,1,1.0
+Durga,2116c17e674e,Qwen-7B free v2,4,4.0
+Durga,2116c17e674e,Plain SFT,2,2.0
+Durga,2116c17e674e,Control SFT + DPO,3,3.0
+Durga,a107e7d22213,Plain SFT,3,3.0
+Durga,a107e7d22213,Control SFT + DPO,1,1.0
+Durga,a107e7d22213,Qwen-7B free v2,4,4.0
+Durga,a107e7d22213,Control SFT,2,2.0
+Durga,4c756f31b820,Control SFT + DPO,1,2.5
+Durga,4c756f31b820,Qwen-7B free v2,1,2.5
+Durga,4c756f31b820,Control SFT,1,2.5
+Durga,4c756f31b820,Plain SFT,1,2.5
+Durga,886edc507787,Control SFT,3,3.0
+Durga,886edc507787,Qwen-7B free v2,4,4.0
+Durga,886edc507787,Plain SFT,1,1.0
+Durga,886edc507787,Control SFT + DPO,2,2.0
+Durga,a245b84370da,Qwen-7B free v2,4,4.0
+Durga,a245b84370da,Control SFT,3,3.0
+Durga,a245b84370da,Plain SFT,1,1.0
+Durga,a245b84370da,Control SFT + DPO,2,2.0
+Durga,d375e165542e,Plain SFT,1,2.5
+Durga,d375e165542e,Control SFT,1,2.5
+Durga,d375e165542e,Qwen-7B free v2,1,2.5
+Durga,d375e165542e,Control SFT + DPO,1,2.5
+Durga,a2ac4ac160e0,Control SFT + DPO,3,3.0
+Durga,a2ac4ac160e0,Plain SFT,4,4.0
+Durga,a2ac4ac160e0,Qwen-7B free v2,1,1.0
+Durga,a2ac4ac160e0,Control SFT,2,2.0
+Durga,38700879bd0f,Plain SFT,3,3.0
+Durga,38700879bd0f,Control SFT,1,1.5
+Durga,38700879bd0f,Qwen-7B free v2,4,4.0
+Durga,38700879bd0f,Control SFT + DPO,1,1.5
+Durga,d93e0743687c,Qwen-7B free v2,2,2.0
+Durga,d93e0743687c,Control SFT,4,4.0
+Durga,d93e0743687c,Control SFT + DPO,3,3.0
+Durga,d93e0743687c,Plain SFT,1,1.0
+Durga,9a96dba2ab12,Qwen-7B free v2,4,4.0
+Durga,9a96dba2ab12,Control SFT,1,2.0
+Durga,9a96dba2ab12,Control SFT + DPO,1,2.0
+Durga,9a96dba2ab12,Plain SFT,1,2.0
+Durga,8bee97577246,Control SFT,1,1.5
+Durga,8bee97577246,Plain SFT,1,1.5
+Durga,8bee97577246,Control SFT + DPO,4,4.0
+Durga,8bee97577246,Qwen-7B free v2,3,3.0
+Durga,7db16fa9a4ae,Control SFT + DPO,1,2.0
+Durga,7db16fa9a4ae,Qwen-7B free v2,4,4.0
+Durga,7db16fa9a4ae,Plain SFT,1,2.0
+Durga,7db16fa9a4ae,Control SFT,1,2.0
+Durga,b026a81d90b9,Qwen-7B free v2,4,4.0
+Durga,b026a81d90b9,Control SFT + DPO,2,2.0
+Durga,b026a81d90b9,Plain SFT,1,1.0
+Durga,b026a81d90b9,Control SFT,3,3.0
+Durga,d3eb424d1ec6,Control SFT + DPO,1,1.0
+Durga,d3eb424d1ec6,Qwen-7B free v2,4,4.0
+Durga,d3eb424d1ec6,Plain SFT,3,3.0
+Durga,d3eb424d1ec6,Control SFT,2,2.0
+Durga,ece7ac9ad345,Plain SFT,1,2.0
+Durga,ece7ac9ad345,Control SFT,1,2.0
+Durga,ece7ac9ad345,Control SFT + DPO,1,2.0
+Durga,ece7ac9ad345,Qwen-7B free v2,4,4.0
+Durga,1912c363f31f,Qwen-7B free v2,4,4.0
+Durga,1912c363f31f,Plain SFT,1,2.0
+Durga,1912c363f31f,Control SFT + DPO,1,2.0
+Durga,1912c363f31f,Control SFT,1,2.0
+Durga,f7a685a3135a,Qwen-7B free v2,1,1.5
+Durga,f7a685a3135a,Plain SFT,1,1.5
+Durga,f7a685a3135a,Control SFT + DPO,3,3.5
+Durga,f7a685a3135a,Control SFT,3,3.5
+Durga,4111a04f57b2,Qwen-7B free v2,1,1.0
+Durga,4111a04f57b2,Control SFT,2,3.0
+Durga,4111a04f57b2,Plain SFT,2,3.0
+Durga,4111a04f57b2,Control SFT + DPO,2,3.0
+Durga,40aa9260f95c,Qwen-7B free v2,3,3.5
+Durga,40aa9260f95c,Plain SFT,1,1.5
+Durga,40aa9260f95c,Control SFT + DPO,1,1.5
+Durga,40aa9260f95c,Control SFT,3,3.5
+Durga,f10044476cac,Plain SFT,1,1.0
+Durga,f10044476cac,Control SFT,2,2.5
+Durga,f10044476cac,Qwen-7B free v2,4,4.0
+Durga,f10044476cac,Control SFT + DPO,2,2.5
+Durga,69124ec6d242,Plain SFT,1,1.0
+Durga,69124ec6d242,Control SFT,2,2.0
+Durga,69124ec6d242,Control SFT + DPO,3,3.0
+Durga,69124ec6d242,Qwen-7B free v2,4,4.0
+Durga,4cce2eb85266,Control SFT + DPO,1,2.0
+Durga,4cce2eb85266,Control SFT,1,2.0
+Durga,4cce2eb85266,Qwen-7B free v2,4,4.0
+Durga,4cce2eb85266,Plain SFT,1,2.0
+Durga,e96d383aaaff,Qwen-7B free v2,4,4.0
+Durga,e96d383aaaff,Control SFT + DPO,2,2.0
+Durga,e96d383aaaff,Plain SFT,1,1.0
+Durga,e96d383aaaff,Control SFT,3,3.0
+Durga,42b9edf4c64e,Qwen-7B free v2,4,4.0
+Durga,42b9edf4c64e,Control SFT + DPO,1,2.0
+Durga,42b9edf4c64e,Control SFT,1,2.0
+Durga,42b9edf4c64e,Plain SFT,1,2.0
+Durga,b8863ff3771f,Control SFT + DPO,2,2.0
+Durga,b8863ff3771f,Control SFT,1,1.0
+Durga,b8863ff3771f,Qwen-7B free v2,4,4.0
+Durga,b8863ff3771f,Plain SFT,3,3.0
+Durga,313eddaaeb69,Control SFT + DPO,1,2.0
+Durga,313eddaaeb69,Qwen-7B free v2,4,4.0
+Durga,313eddaaeb69,Control SFT,1,2.0
+Durga,313eddaaeb69,Plain SFT,1,2.0
+Durga,8173e0e559bd,Control SFT,1,1.0
+Durga,8173e0e559bd,Plain SFT,2,2.5
+Durga,8173e0e559bd,Qwen-7B free v2,4,4.0
+Durga,8173e0e559bd,Control SFT + DPO,2,2.5
+Serena,8e6e05886916,Control SFT,1,1.5
+Serena,8e6e05886916,Control SFT + DPO,3,3.0
+Serena,8e6e05886916,Plain SFT,1,1.5
+Serena,8e6e05886916,Qwen-7B free v2,4,4.0
+Serena,50c2b2bcdfd6,Control SFT + DPO,3,3.5
+Serena,50c2b2bcdfd6,Control SFT,3,3.5
+Serena,50c2b2bcdfd6,Qwen-7B free v2,2,2.0
+Serena,50c2b2bcdfd6,Plain SFT,1,1.0
+Serena,a7d06098116a,Plain SFT,1,2.0
+Serena,a7d06098116a,Control SFT + DPO,1,2.0
+Serena,a7d06098116a,Control SFT,1,2.0
+Serena,a7d06098116a,Qwen-7B free v2,4,4.0
+Serena,070cabb8ae3e,Control SFT,3,3.5
+Serena,070cabb8ae3e,Qwen-7B free v2,2,2.0
+Serena,070cabb8ae3e,Control SFT + DPO,3,3.5
+Serena,070cabb8ae3e,Plain SFT,1,1.0
+Serena,aef74a79d07f,Control SFT + DPO,1,2.0
+Serena,aef74a79d07f,Control SFT,1,2.0
+Serena,aef74a79d07f,Plain SFT,1,2.0
+Serena,aef74a79d07f,Qwen-7B free v2,4,4.0
+Serena,8ee06510905d,Control SFT,1,1.5
+Serena,8ee06510905d,Qwen-7B free v2,3,3.0
+Serena,8ee06510905d,Plain SFT,4,4.0
+Serena,8ee06510905d,Control SFT + DPO,1,1.5
+Serena,ec4e6448e6b1,Qwen-7B free v2,4,4.0
+Serena,ec4e6448e6b1,Control SFT,1,1.5
+Serena,ec4e6448e6b1,Plain SFT,3,3.0
+Serena,ec4e6448e6b1,Control SFT + DPO,1,1.5
+Serena,a34c5cf28044,Qwen-7B free v2,2,2.0
+Serena,a34c5cf28044,Control SFT,1,1.0
+Serena,a34c5cf28044,Control SFT + DPO,3,3.0
+Serena,a34c5cf28044,Plain SFT,4,4.0
+Serena,50bcffd6e200,Control SFT + DPO,1,1.5
+Serena,50bcffd6e200,Control SFT,1,1.5
+Serena,50bcffd6e200,Qwen-7B free v2,4,4.0
+Serena,50bcffd6e200,Plain SFT,3,3.0
+Serena,1291d4098e54,Qwen-7B free v2,4,4.0
+Serena,1291d4098e54,Control SFT + DPO,2,2.0
+Serena,1291d4098e54,Control SFT,1,1.0
+Serena,1291d4098e54,Plain SFT,3,3.0
+Serena,d052bedb272c,Control SFT + DPO,2,2.0
+Serena,d052bedb272c,Control SFT,3,3.0
+Serena,d052bedb272c,Qwen-7B free v2,4,4.0
+Serena,d052bedb272c,Plain SFT,1,1.0
+Serena,e8b0ae0bad98,Qwen-7B free v2,4,4.0
+Serena,e8b0ae0bad98,Control SFT + DPO,2,2.0
+Serena,e8b0ae0bad98,Control SFT,1,1.0
+Serena,e8b0ae0bad98,Plain SFT,3,3.0
+Serena,99c098bd8c30,Control SFT + DPO,1,1.0
+Serena,99c098bd8c30,Control SFT,2,2.0
+Serena,99c098bd8c30,Qwen-7B free v2,4,4.0
+Serena,99c098bd8c30,Plain SFT,3,3.0
+Serena,4111a04f57b2,Qwen-7B free v2,1,1.0
+Serena,4111a04f57b2,Control SFT,2,3.0
+Serena,4111a04f57b2,Plain SFT,2,3.0
+Serena,4111a04f57b2,Control SFT + DPO,2,3.0
+Serena,d4017d4ca97b,Control SFT + DPO,2,2.0
+Serena,d4017d4ca97b,Plain SFT,1,1.0
+Serena,d4017d4ca97b,Qwen-7B free v2,4,4.0
+Serena,d4017d4ca97b,Control SFT,3,3.0
+Serena,4cce2eb85266,Control SFT + DPO,1,2.0
+Serena,4cce2eb85266,Control SFT,1,2.0
+Serena,4cce2eb85266,Qwen-7B free v2,4,4.0
+Serena,4cce2eb85266,Plain SFT,1,2.0
+Serena,22de94b74ca0,Control SFT,3,3.0
+Serena,22de94b74ca0,Qwen-7B free v2,4,4.0
+Serena,22de94b74ca0,Plain SFT,1,1.0
+Serena,22de94b74ca0,Control SFT + DPO,2,2.0
+Serena,b617e5b79226,Plain SFT,1,2.0
+Serena,b617e5b79226,Control SFT,1,2.0
+Serena,b617e5b79226,Qwen-7B free v2,4,4.0
+Serena,b617e5b79226,Control SFT + DPO,1,2.0
+Serena,3ff0e08e4f3c,Control SFT,1,2.0
+Serena,3ff0e08e4f3c,Qwen-7B free v2,4,4.0
+Serena,3ff0e08e4f3c,Plain SFT,1,2.0
+Serena,3ff0e08e4f3c,Control SFT + DPO,1,2.0
+Serena,38293fe21101,Control SFT + DPO,1,1.5
+Serena,38293fe21101,Control SFT,1,1.5
+Serena,38293fe21101,Qwen-7B free v2,3,3.5
+Serena,38293fe21101,Plain SFT,3,3.5
+Serena,d375e165542e,Plain SFT,1,1.5
+Serena,d375e165542e,Control SFT,4,4.0
+Serena,d375e165542e,Qwen-7B free v2,3,3.0
+Serena,d375e165542e,Control SFT + DPO,1,1.5
+Serena,bc7e935cf231,Control SFT,1,1.5
+Serena,bc7e935cf231,Qwen-7B free v2,3,3.0
+Serena,bc7e935cf231,Control SFT + DPO,1,1.5
+Serena,bc7e935cf231,Plain SFT,4,4.0
+Serena,b38873fee1a8,Control SFT + DPO,1,2.0
+Serena,b38873fee1a8,Qwen-7B free v2,4,4.0
+Serena,b38873fee1a8,Plain SFT,1,2.0
+Serena,b38873fee1a8,Control SFT,1,2.0
+Serena,313eddaaeb69,Control SFT + DPO,1,2.0
+Serena,313eddaaeb69,Qwen-7B free v2,4,4.0
+Serena,313eddaaeb69,Control SFT,1,2.0
+Serena,313eddaaeb69,Plain SFT,1,2.0
+Serena,d3eb424d1ec6,Control SFT + DPO,1,1.5
+Serena,d3eb424d1ec6,Qwen-7B free v2,4,4.0
+Serena,d3eb424d1ec6,Plain SFT,1,1.5
+Serena,d3eb424d1ec6,Control SFT,3,3.0
+Serena,055b20b36c3d,Plain SFT,3,3.0
+Serena,055b20b36c3d,Control SFT + DPO,1,1.0
+Serena,055b20b36c3d,Control SFT,2,2.0
+Serena,055b20b36c3d,Qwen-7B free v2,4,4.0
+Serena,14d39de807ad,Control SFT + DPO,3,3.0
+Serena,14d39de807ad,Plain SFT,1,1.0
+Serena,14d39de807ad,Control SFT,4,4.0
+Serena,14d39de807ad,Qwen-7B free v2,2,2.0
+Serena,1912c363f31f,Qwen-7B free v2,4,4.0
+Serena,1912c363f31f,Plain SFT,1,2.0
+Serena,1912c363f31f,Control SFT + DPO,1,2.0
+Serena,1912c363f31f,Control SFT,1,2.0
+Serena,af0f258efda1,Control SFT + DPO,2,2.5
+Serena,af0f258efda1,Control SFT,1,1.0
+Serena,af0f258efda1,Qwen-7B free v2,4,4.0
+Serena,af0f258efda1,Plain SFT,2,2.5
+Serena,6ae8ce55d544,Plain SFT,3,3.0
+Serena,6ae8ce55d544,Control SFT,1,1.5
+Serena,6ae8ce55d544,Qwen-7B free v2,4,4.0
+Serena,6ae8ce55d544,Control SFT + DPO,1,1.5
+Serena,abdc300e3239,Plain SFT,1,2.5
+Serena,abdc300e3239,Control SFT + DPO,1,2.5
+Serena,abdc300e3239,Qwen-7B free v2,1,2.5
+Serena,abdc300e3239,Control SFT,1,2.5
+Serena,ac0fe7aa4958,Control SFT + DPO,2,3.0
+Serena,ac0fe7aa4958,Qwen-7B free v2,1,1.0
+Serena,ac0fe7aa4958,Control SFT,2,3.0
+Serena,ac0fe7aa4958,Plain SFT,2,3.0
+Serena,38410711984b,Control SFT,1,1.5
+Serena,38410711984b,Control SFT + DPO,1,1.5
+Serena,38410711984b,Plain SFT,4,4.0
+Serena,38410711984b,Qwen-7B free v2,3,3.0
+Serena,773c6fa325fe,Plain SFT,2,2.0
+Serena,773c6fa325fe,Control SFT,1,1.0
+Serena,773c6fa325fe,Control SFT + DPO,4,4.0
+Serena,773c6fa325fe,Qwen-7B free v2,3,3.0
+Serena,94417c39799f,Control SFT,2,2.5
+Serena,94417c39799f,Qwen-7B free v2,1,1.0
+Serena,94417c39799f,Control SFT + DPO,2,2.5
+Serena,94417c39799f,Plain SFT,4,4.0
+Serena,67bf38b3828c,Qwen-7B free v2,4,4.0
+Serena,67bf38b3828c,Control SFT,1,1.0
+Serena,67bf38b3828c,Plain SFT,2,2.0
+Serena,67bf38b3828c,Control SFT + DPO,3,3.0
+Serena,2116c17e674e,Control SFT,1,1.0
+Serena,2116c17e674e,Qwen-7B free v2,4,4.0
+Serena,2116c17e674e,Plain SFT,3,3.0
+Serena,2116c17e674e,Control SFT + DPO,2,2.0
+Serena,cf94e161d215,Plain SFT,1,1.0
+Serena,cf94e161d215,Control SFT,2,2.0
+Serena,cf94e161d215,Qwen-7B free v2,3,3.0
+Serena,cf94e161d215,Control SFT + DPO,4,4.0
+Serena,4471e64c8315,Qwen-7B free v2,3,3.0
+Serena,4471e64c8315,Control SFT + DPO,4,4.0
+Serena,4471e64c8315,Control SFT,2,2.0
+Serena,4471e64c8315,Plain SFT,1,1.0
+Serena,2443c7c15c74,Plain SFT,1,2.5
+Serena,2443c7c15c74,Control SFT,1,2.5
+Serena,2443c7c15c74,Control SFT + DPO,1,2.5
+Serena,2443c7c15c74,Qwen-7B free v2,1,2.5
+Jacob,e65473cd9b1b,Plain SFT,3,3.5
+Jacob,e65473cd9b1b,Control SFT,1,1.0
+Jacob,e65473cd9b1b,Control SFT + DPO,3,3.5
+Jacob,e65473cd9b1b,Qwen-7B free v2,2,2.0
+Jacob,4111a04f57b2,Qwen-7B free v2,4,4.0
+Jacob,4111a04f57b2,Control SFT,1,2.0
+Jacob,4111a04f57b2,Plain SFT,1,2.0
+Jacob,4111a04f57b2,Control SFT + DPO,1,2.0
+Jacob,06355dd274b0,Control SFT + DPO,1,2.0
+Jacob,06355dd274b0,Qwen-7B free v2,4,4.0
+Jacob,06355dd274b0,Plain SFT,1,2.0
+Jacob,06355dd274b0,Control SFT,1,2.0
+Jacob,68d658dae8e3,Qwen-7B free v2,2,2.0
+Jacob,68d658dae8e3,Plain SFT,1,1.0
+Jacob,68d658dae8e3,Control SFT,4,4.0
+Jacob,68d658dae8e3,Control SFT + DPO,3,3.0
+Jacob,1912c363f31f,Qwen-7B free v2,4,4.0
+Jacob,1912c363f31f,Plain SFT,1,2.0
+Jacob,1912c363f31f,Control SFT + DPO,1,2.0
+Jacob,1912c363f31f,Control SFT,1,2.0
+Jacob,4bc5a8ac620b,Plain SFT,4,4.0
+Jacob,4bc5a8ac620b,Control SFT + DPO,3,3.0
+Jacob,4bc5a8ac620b,Control SFT,2,2.0
+Jacob,4bc5a8ac620b,Qwen-7B free v2,1,1.0
+Jacob,1224f5dd9174,Qwen-7B free v2,4,4.0
+Jacob,1224f5dd9174,Control SFT + DPO,3,3.0
+Jacob,1224f5dd9174,Plain SFT,2,2.0
+Jacob,1224f5dd9174,Control SFT,1,1.0
+Jacob,f826b90cd7ac,Control SFT + DPO,4,4.0
+Jacob,f826b90cd7ac,Qwen-7B free v2,3,3.0
+Jacob,f826b90cd7ac,Plain SFT,1,1.0
+Jacob,f826b90cd7ac,Control SFT,2,2.0
+Jacob,12a6394e0e0a,Plain SFT,2,2.0
+Jacob,12a6394e0e0a,Control SFT + DPO,4,4.0
+Jacob,12a6394e0e0a,Control SFT,3,3.0
+Jacob,12a6394e0e0a,Qwen-7B free v2,1,1.0
+Jacob,13f8fe1ecd17,Plain SFT,1,1.5
+Jacob,13f8fe1ecd17,Control SFT,3,3.5
+Jacob,13f8fe1ecd17,Control SFT + DPO,3,3.5
+Jacob,13f8fe1ecd17,Qwen-7B free v2,1,1.5
+Jacob,b1d7554e1193,Control SFT,1,2.0
+Jacob,b1d7554e1193,Qwen-7B free v2,4,4.0
+Jacob,b1d7554e1193,Plain SFT,1,2.0
+Jacob,b1d7554e1193,Control SFT + DPO,1,2.0
+Jacob,0ee4463f3652,Qwen-7B free v2,4,4.0
+Jacob,0ee4463f3652,Control SFT,1,1.0
+Jacob,0ee4463f3652,Plain SFT,3,3.0
+Jacob,0ee4463f3652,Control SFT + DPO,2,2.0
+Jacob,055b20b36c3d,Plain SFT,3,3.0
+Jacob,055b20b36c3d,Control SFT + DPO,2,2.0
+Jacob,055b20b36c3d,Control SFT,1,1.0
+Jacob,055b20b36c3d,Qwen-7B free v2,4,4.0
+Jacob,24a68f06b6e6,Plain SFT,1,1.5
+Jacob,24a68f06b6e6,Control SFT,3,3.0
+Jacob,24a68f06b6e6,Qwen-7B free v2,4,4.0
+Jacob,24a68f06b6e6,Control SFT + DPO,1,1.5
+Jacob,1220dc4a0b17,Control SFT,2,2.0
+Jacob,1220dc4a0b17,Plain SFT,1,1.0
+Jacob,1220dc4a0b17,Control SFT + DPO,3,3.0
+Jacob,1220dc4a0b17,Qwen-7B free v2,4,4.0
+Jacob,97e5863ee8d9,Qwen-7B free v2,4,4.0
+Jacob,97e5863ee8d9,Control SFT + DPO,3,3.0
+Jacob,97e5863ee8d9,Control SFT,2,2.0
+Jacob,97e5863ee8d9,Plain SFT,1,1.0
+Jacob,0f40820f0526,Control SFT,2,2.0
+Jacob,0f40820f0526,Control SFT + DPO,3,3.0
+Jacob,0f40820f0526,Qwen-7B free v2,1,1.0
+Jacob,0f40820f0526,Plain SFT,4,4.0
+Jacob,313eddaaeb69,Control SFT + DPO,1,2.0
+Jacob,313eddaaeb69,Qwen-7B free v2,4,4.0
+Jacob,313eddaaeb69,Control SFT,1,2.0
+Jacob,313eddaaeb69,Plain SFT,1,2.0
+Jacob,cdb427fcea5a,Plain SFT,2,2.0
+Jacob,cdb427fcea5a,Control SFT,3,3.0
+Jacob,cdb427fcea5a,Control SFT + DPO,4,4.0
+Jacob,cdb427fcea5a,Qwen-7B free v2,1,1.0
+Jacob,42bcb01721bf,Control SFT,1,1.5
+Jacob,42bcb01721bf,Plain SFT,3,3.0
+Jacob,42bcb01721bf,Qwen-7B free v2,4,4.0
+Jacob,42bcb01721bf,Control SFT + DPO,1,1.5
+Jacob,ff633b8561d2,Plain SFT,1,1.0
+Jacob,ff633b8561d2,Control SFT,3,3.0
+Jacob,ff633b8561d2,Control SFT + DPO,2,2.0
+Jacob,ff633b8561d2,Qwen-7B free v2,4,4.0
+Jacob,88cb27fb51a0,Plain SFT,2,2.5
+Jacob,88cb27fb51a0,Control SFT + DPO,4,4.0
+Jacob,88cb27fb51a0,Control SFT,2,2.5
+Jacob,88cb27fb51a0,Qwen-7B free v2,1,1.0
+Jacob,2b6240b3da88,Control SFT,1,1.0
+Jacob,2b6240b3da88,Plain SFT,3,3.0
+Jacob,2b6240b3da88,Qwen-7B free v2,4,4.0
+Jacob,2b6240b3da88,Control SFT + DPO,2,2.0
+Jacob,62c6d5c64d47,Plain SFT,4,4.0
+Jacob,62c6d5c64d47,Qwen-7B free v2,3,3.0
+Jacob,62c6d5c64d47,Control SFT + DPO,1,1.5
+Jacob,62c6d5c64d47,Control SFT,1,1.5
+Jacob,f7832300dd30,Control SFT,2,3.0
+Jacob,f7832300dd30,Control SFT + DPO,2,3.0
+Jacob,f7832300dd30,Qwen-7B free v2,1,1.0
+Jacob,f7832300dd30,Plain SFT,2,3.0
+Jacob,fed4527ce06a,Control SFT,1,1.0
+Jacob,fed4527ce06a,Control SFT + DPO,2,2.5
+Jacob,fed4527ce06a,Qwen-7B free v2,4,4.0
+Jacob,fed4527ce06a,Plain SFT,2,2.5
+Jacob,aef74a79d07f,Control SFT + DPO,1,2.0
+Jacob,aef74a79d07f,Control SFT,1,2.0
+Jacob,aef74a79d07f,Plain SFT,1,2.0
+Jacob,aef74a79d07f,Qwen-7B free v2,4,4.0
+Jacob,fee45b27e939,Control SFT,3,3.0
+Jacob,fee45b27e939,Qwen-7B free v2,1,1.0
+Jacob,fee45b27e939,Plain SFT,2,2.0
+Jacob,fee45b27e939,Control SFT + DPO,4,4.0
+Jacob,d3eb424d1ec6,Control SFT + DPO,1,1.0
+Jacob,d3eb424d1ec6,Qwen-7B free v2,4,4.0
+Jacob,d3eb424d1ec6,Plain SFT,3,3.0
+Jacob,d3eb424d1ec6,Control SFT,2,2.0
+Jacob,77225d7b2884,Control SFT + DPO,3,3.5
+Jacob,77225d7b2884,Control SFT,2,2.0
+Jacob,77225d7b2884,Plain SFT,3,3.5
+Jacob,77225d7b2884,Qwen-7B free v2,1,1.0
+Jacob,d375e165542e,Plain SFT,1,1.5
+Jacob,d375e165542e,Control SFT,4,4.0
+Jacob,d375e165542e,Qwen-7B free v2,3,3.0
+Jacob,d375e165542e,Control SFT + DPO,1,1.5
+Jacob,33da15f246de,Control SFT + DPO,2,3.0
+Jacob,33da15f246de,Qwen-7B free v2,2,3.0
+Jacob,33da15f246de,Plain SFT,1,1.0
+Jacob,33da15f246de,Control SFT,2,3.0
+Jacob,4d151b5ce5b8,Plain SFT,1,2.0
+Jacob,4d151b5ce5b8,Control SFT + DPO,1,2.0
+Jacob,4d151b5ce5b8,Qwen-7B free v2,1,2.0
+Jacob,4d151b5ce5b8,Control SFT,4,4.0
+Jacob,53c79a4bd7bf,Control SFT + DPO,3,3.0
+Jacob,53c79a4bd7bf,Plain SFT,2,2.0
+Jacob,53c79a4bd7bf,Control SFT,1,1.0
+Jacob,53c79a4bd7bf,Qwen-7B free v2,4,4.0
+Jacob,16858f9390f5,Plain SFT,3,3.0
+Jacob,16858f9390f5,Qwen-7B free v2,2,2.0
+Jacob,16858f9390f5,Control SFT + DPO,1,1.0
+Jacob,16858f9390f5,Control SFT,4,4.0
+Jacob,4471e64c8315,Qwen-7B free v2,4,4.0
+Jacob,4471e64c8315,Control SFT + DPO,3,3.0
+Jacob,4471e64c8315,Control SFT,2,2.0
+Jacob,4471e64c8315,Plain SFT,1,1.0
+Jacob,2116c17e674e,Control SFT,2,2.0
+Jacob,2116c17e674e,Qwen-7B free v2,4,4.0
+Jacob,2116c17e674e,Plain SFT,3,3.0
+Jacob,2116c17e674e,Control SFT + DPO,1,1.0
+Jacob,fceca554f212,Control SFT + DPO,2,2.5
+Jacob,fceca554f212,Plain SFT,4,4.0
+Jacob,fceca554f212,Qwen-7B free v2,2,2.5
+Jacob,fceca554f212,Control SFT,1,1.0
+Jacob,4cce2eb85266,Control SFT + DPO,2,3.0
+Jacob,4cce2eb85266,Control SFT,2,3.0
+Jacob,4cce2eb85266,Qwen-7B free v2,1,1.0
+Jacob,4cce2eb85266,Plain SFT,2,3.0
+Jacob,109900a1a4db,Control SFT + DPO,3,3.0
+Jacob,109900a1a4db,Plain SFT,1,1.0
+Jacob,109900a1a4db,Qwen-7B free v2,4,4.0
+Jacob,109900a1a4db,Control SFT,2,2.0

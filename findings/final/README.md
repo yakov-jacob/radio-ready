@@ -36,3 +36,25 @@ Files (no lyrics):
 
 DPO: 252 (control) and 272 (plain) training pairs from 8 samples per input; validation
 preference accuracy 0.75 (control) and 0.69 (plain) after 2 epochs.
+
+## Human evaluation (blind ranking)
+
+100 test sections; four systems per section, shown as A-D in random order; each annotator
+ranked 40 sections (10 shared by all three, 30 their own), 1 = best radio edit; ties allowed
+(converted to average ranks). Shared sections count once (mean of the three annotators).
+
+| System | Mean rank (95% bootstrap CI) | Ranked best |
+|---|---|---|
+| Control SFT | 2.19 (2.03-2.36) | 51% |
+| Plain SFT | 2.25 (2.06-2.44) | 52% |
+| Control SFT + DPO | 2.37 (2.22-2.54) | 43% |
+| Qwen-7B free v2 | 3.18 (2.97-3.38) | 19% |
+
+Head to head (ties count half): every SFT system beats the prompted Qwen-7B (free v2) on
+70-74% of sections; Control SFT vs Plain SFT 52%; Control SFT vs Control SFT + DPO 56%.
+Agreement on the 10 shared sections: Kendall's W 0.72 (tie-corrected); pairwise Spearman
+0.85, 0.47, 0.50. 56% of rows had a tie (identical outputs). Human preference vs Radio-J:
+the order agrees on 66.7% of 198 strictly ordered pairs; per-section Spearman 0.35.
+
+Files: `human_eval_results.csv`, `human_eval_head_to_head.csv`, `human_eval_rankings.csv`
+(every judgement, no notes), `human_eval_key.csv` (which letter was which system).
